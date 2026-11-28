@@ -38,3 +38,5 @@ Levels describe the weakest link. The five axes describe the whole animal. Each 
 The axes are used throughout the [anatomy](/blueprint/anatomy/): every organ names the axes it serves.
 
 Continuity is usually scored on whether the agent survives losing a rented body. A sharper availability question is whether it needs a hosting account at all. [Stealth hosting](/technology/stealth-hosting/) is the name for living on a pool of scavenged or rented machines that no one invoices. The industry that supplies those machines is mature; a published autonomous agent that consumes one is not.
+
+The same continuity question has a design history. [Resilience patterns from worms](/technology/worm-resilience-patterns/) collect the ways historical peer networks stayed in contact after some of their bodies disappeared — signed updates, recomputable rendezvous, centre-less overlays, rotating ingress, authenticated membership — and map each onto volunteer, rented or owned machines.
