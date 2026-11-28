@@ -36,7 +36,7 @@ Self-replication is an agent producing a working copy of itself on another machi
 
 ## Assessment
 
-The mechanics are demonstrated. What is missing is coordination: copies share keys and compete for the same funds unless the organism can prove that only one instance holds each key. Every lineage tracked so far collapsed back to one survivor or to none.
+The mechanics are demonstrated. What is missing is coordination: copies share keys and compete for the same funds unless the organism can prove that only one instance holds each key. Every lineage tracked so far collapsed back to one survivor or to none. Staying a network after a copy exists — signed updates, a rendezvous that can be recomputed, an overlay with no centre — is taken up under [resilience patterns from worms](/technology/worm-resilience-patterns/).
 
 [^dolly]: Tribler lab, Dollynator. <https://github.com/Tribler/Dollynator>
 [^spore]: Hu and Rong, arXiv:2506.04236. <https://arxiv.org/abs/2506.04236>
