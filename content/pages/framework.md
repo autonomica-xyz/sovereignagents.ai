@@ -1,7 +1,7 @@
 ---
 title: The framework
 summary: Six levels of sovereignty and five axes on which every agent is scored. Each level removes one party who could read, stop, steer or seize the agent.
-verified: 2026-11-27
+verified: 2026-11-28
 ---
 
 ## Definitions
@@ -36,3 +36,5 @@ Levels describe the weakest link. The five axes describe the whole animal. Each 
 | **Independence** | Can any single provider, platform or developer stop or steer it? | Yes, one party. | No single party in its stack can. |
 
 The axes are used throughout the [anatomy](/blueprint/anatomy/): every organ names the axes it serves.
+
+Continuity is usually scored on whether the agent survives losing a rented body. A sharper availability question is whether it needs a hosting account at all. [Stealth hosting](/technology/stealth-hosting/) is the name for living on a pool of scavenged or rented machines that no one invoices. The industry that supplies those machines is mature; a published autonomous agent that consumes one is not.

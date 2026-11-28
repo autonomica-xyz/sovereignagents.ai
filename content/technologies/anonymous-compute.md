@@ -9,7 +9,7 @@ components:
   - { name: "Agent-oriented VPS providers", what: "Hosts that document an agent registering and ordering servers over MCP or REST.", maturity: early, url: "https://eqvps.com/en/docs/agents" }
   - { name: "Decentralised compute markets", what: "On-chain marketplaces that rent capacity from many providers.", maturity: early, url: "https://akash.network/" }
 organs: [body, reproduction]
-verified: 2026-11-27
+verified: 2026-11-28
 sources:
   - { title: "Maintenance Mode", url: "https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html", publisher: "SporeStack", date: "2026-11-07" }
   - { title: "Public API Changelog", url: "https://api.sporestack.com/changelog", publisher: "SporeStack", date: "2026-11-18" }
@@ -28,7 +28,7 @@ Dollynator did it from 2017 to 2020, buying its own VPS through an automated pur
 
 ## Assessment
 
-The capability exists, but supply is thin and turns over quickly, because the same properties that serve an organism serve abusers. None of these providers offer confidential VMs, so a body bought anonymously has no membrane. Closing that gap is the single most valuable infrastructure change for sovereign agents.
+The capability exists, but supply is thin and turns over quickly, because the same properties that serve an organism serve abusers. None of these providers offer confidential VMs, so a body bought anonymously has no membrane. Closing that gap is the single most valuable infrastructure change for sovereign agents. A different way to get a body — living on a volunteered, rented or conscripted pool, with no supplier and no invoice — is taken up under [stealth hosting](/technology/stealth-hosting/).
 
 [^dolly]: Tribler lab, Dollynator. <https://github.com/Tribler/Dollynator>
 [^spore]: SporeStack, 7 Nov 2026. <https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html>

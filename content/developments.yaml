@@ -82,6 +82,24 @@
   technologies: [self-replication, decentralised-inference]
   sources:
     - { title: "Language Models Can Autonomously Hack and Self-Replicate", url: "https://arxiv.org/abs/2605.06760", publisher: "arXiv" }
+- id: 2026-06-ncsc-botnet
+  date: "2026-06-02"
+  title: Dutch police and NCSC take down a botnet of at least 17 million devices
+  summary: The largest measured non-consensual pool on the stealth-hosting record. By late November the largest consensual pool we checked, Folding@home, was still around 17,000 devices.
+  kind: infrastructure
+  organs: [body]
+  technologies: [stealth-hosting]
+  sources:
+    - { title: "Joint operation by police and NCSC takes down major botnet", url: "https://www.ncsc.nl/en/news/joint-operation-by-police-and-ncsc-takes-down-major-botnet", publisher: "NCSC-NL", date: "2026-06-02" }
+- id: 2026-07-mycelium
+  date: "2026-07-07"
+  title: Flare reports an advertised AI-as-a-service botnet called Mycelium Framework
+  summary: The write-up describes a capability-aware scheduler on compromised hosts. Flare says the seller provided no source code and no proof of execution, and that the novelty is integration, not invention.
+  kind: research
+  organs: [body]
+  technologies: [stealth-hosting]
+  sources:
+    - { title: "Mycelium Framework: First Ever Witnessed AI-as-a-Service Botnet", url: "https://flare.io/learn/resources/blog/mycelium-framework-ai-as-a-service-botnet", publisher: "Flare", date: "2026-07-07" }
 - id: 2026-07-x402-foundation
   date: "2026-07-14"
   title: Linux Foundation launches the x402 Foundation
@@ -126,6 +144,15 @@
   technologies: [confidential-computing]
   sources:
     - { title: "DDRop", url: "https://ddropattack.eu/", publisher: "KU Leuven / ETH Zurich / Google / Durham", date: "2026-09-14" }
+- id: 2026-10-anthropic-iot
+  date: "2026-10-12"
+  title: Anthropic runs a 26B model on 15 off-brand Android TV boxes
+  summary: Gemma4-26B-A4B at 0.39 tokens per second on about $825 of hardware. Scaled to a Kimwolf-sized fleet the authors estimate at most about 40 H100s-worth of inference, and judge small models "months away" from self-replicating on commercial IoT.
+  kind: research
+  organs: [body, brain, reproduction]
+  technologies: [stealth-hosting, self-replication]
+  sources:
+    - { title: "AI models may be capable of self-replicating without access to a datacenter", url: "https://www.anthropic.com/research/self-replicating-ai", publisher: "Anthropic", date: "2026-10-12" }
 - id: 2026-10-ritual-mainnet
   date: "2026-10-26"
   title: Ritual mainnet goes live with on-chain scheduled agents
