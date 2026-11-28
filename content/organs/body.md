@@ -11,7 +11,7 @@ threat: Host seizure, account termination, provider KYC, and the loss of the few
 options:
   - name: Crypto-paid VPS bought through an API
     maturity: early
-    note: SporeStack was the archetype and stopped new signups on 7 Nov 2026 after abuse. EQVPS publishes a guide for agents to register, pay in crypto and order servers over MCP.
+    note: SporeStack was the archetype. It stopped new signups on 7 Nov 2026 after abuse, then reopened new tokens on 18 Nov at a $5,000 minimum, or $10 with a code. EQVPS publishes a guide for agents to register, pay in crypto and order servers over MCP.
     technology: anonymous-compute
   - name: Decentralised compute markets
     maturity: early
@@ -21,14 +21,21 @@ options:
     maturity: production
     note: dstack-based clouds run containers inside Intel TDX with attestation. The operator can still stop the machine.
     technology: confidential-computing
+  - name: Stealth hosting on scavenged or rented fleets
+    maturity: research
+    note: The industry that rents or conscripts large fleets is mature. No published autonomous agent has been shown consuming one with no human in the loop.
+    technology: stealth-hosting
 unsolved: There is no confidential-compute provider an organism can rent with Lightning or ecash and no account. Anonymous hosts lack TEEs, and TEE hosts require accounts.
-technologies: [anonymous-compute, confidential-computing]
-verified: 2026-11-24
+technologies: [anonymous-compute, confidential-computing, stealth-hosting]
+verified: 2026-11-28
 sources:
   - { title: "Maintenance Mode", url: "https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html", publisher: "SporeStack", date: "2026-11-07" }
   - { title: "AI agents: autonomous provisioning", url: "https://eqvps.com/en/docs/agents", publisher: "EQVPS" }
   - { title: "Dollynator", url: "https://github.com/Tribler/Dollynator", publisher: "TU Delft Tribler lab" }
   - { title: "dstack", url: "https://github.com/Dstack-TEE/dstack", publisher: "GitHub" }
+  - { title: "Public API Changelog", url: "https://api.sporestack.com/changelog", publisher: "SporeStack", date: "2026-11-18" }
+  - { title: "AI models may be capable of self-replicating without access to a datacenter", url: "https://www.anthropic.com/research/self-replicating-ai", publisher: "Anthropic", date: "2026-10-12" }
+  - { title: "Joint operation by police and NCSC takes down major botnet", url: "https://www.ncsc.nl/en/news/joint-operation-by-police-and-ncsc-takes-down-major-botnet", publisher: "NCSC-NL", date: "2026-06-02" }
 ---
 
 A body is rented, never owned. The organism survives by making every individual landlord replaceable.
@@ -38,6 +45,8 @@ A body is rented, never owned. The organism survives by making every individual 
 **New entrants target agents directly.** EQVPS publishes a step-by-step guide "for an AI agent to buy and run a VPS on its own over MCP or REST", paid in cryptocurrency. Registration still asks for an email address, and the site states it is operated by a registered company.[^eqvps]
 
 **It has been done before.** From 2017 to 2020 TU Delft's Dollynator bots earned tokens, sold them for bitcoin, bought their next VPS through a scraping API and installed a child over SSH.[^dolly] The loop works. What it lacked was privacy: every host could read the bot.
+
+**A body with no supplier is a different bet.** [Stealth hosting](/technology/stealth-hosting/) is the idea of living on a volunteered, rented or conscripted pool — machines that carry no invoice addressed to the agent. The industry that already runs on those machines is mature, with fleets in the millions and a long public takedown record, almost always at a control-plane chokepoint rather than a broken hiding trick. What has not been published, as of 28 November 2026, is an autonomous agent that pays for or consumes such a pool with no human in the loop.
 
 [^spore]: SporeStack, "Maintenance Mode", 7 Nov 2026. <https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html>
 [^eqvps]: EQVPS, "AI agents: autonomous provisioning". <https://eqvps.com/en/docs/agents>
