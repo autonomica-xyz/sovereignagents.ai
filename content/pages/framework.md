@@ -1,7 +1,7 @@
 ---
 title: The framework
 summary: Six levels of sovereignty and five axes on which every agent is scored. Each level removes one party who could read, stop, steer or seize the agent.
-verified: 2026-11-28
+verified: 2026-12-05
 ---
 
 ## Definitions
@@ -40,3 +40,5 @@ The axes are used throughout the [anatomy](/blueprint/anatomy/): every organ nam
 Continuity is usually scored on whether the agent survives losing a rented body. A sharper availability question is whether it needs a hosting account at all. [Stealth hosting](/technology/stealth-hosting/) is the name for living on a pool of scavenged or rented machines that no one invoices. The industry that supplies those machines is mature; a published autonomous agent that consumes one is not.
 
 The same continuity question has a design history. [Resilience patterns from worms](/technology/worm-resilience-patterns/) collect the ways historical peer networks stayed in contact after some of their bodies disappeared — signed updates, recomputable rendezvous, centre-less overlays, rotating ingress, authenticated membership — and map each onto volunteer, rented or owned machines.
+
+Custody has a similar split between what ships and what would make the organism the principal. [Smart-contract vaults](/technology/smart-contract-vaults/) are production as scoped spending policy under a separate owner, not as an agent that owns itself. [Physical key shards](/technology/physical-key-shards/) are production as a human cold backup; an agent that retrieves its own shards has not been shown. [Consensus among replicas](/technology/consensus-replicas/) — several copies of a mind having to agree, or identity itself being a quorum — is research, with one prototype that still puts a quorum in front of a single driver.

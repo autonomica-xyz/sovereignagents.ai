@@ -11,7 +11,7 @@ threat: Host seizure, account termination, provider KYC, and the loss of the few
 options:
   - name: Crypto-paid VPS bought through an API
     maturity: early
-    note: SporeStack was the archetype. It stopped new signups on 7 Nov 2026 after abuse, then reopened new tokens on 18 Nov at a $5,000 minimum, or $10 with a code. EQVPS publishes a guide for agents to register, pay in crypto and order servers over MCP.
+    note: SporeStack was the archetype. It stopped new signups on 7 Nov 2026 after abuse, then reopened new tokens on 18 Nov. A 5 December 2026 homepage read shows $5,000 still creates a token immediately; the standing $10-with-a-code offer, already gone when noted on 1 December, remains absent, and sub-$5,000 tokens are allowed once per 24 hours. EQVPS publishes a guide for agents to register, pay in crypto and order servers over MCP.
     technology: anonymous-compute
   - name: Decentralised compute markets
     maturity: early
@@ -31,13 +31,14 @@ options:
     technology: worm-resilience-patterns
 unsolved: There is no confidential-compute provider an organism can rent with Lightning or ecash and no account. Anonymous hosts lack TEEs, and TEE hosts require accounts.
 technologies: [anonymous-compute, confidential-computing, stealth-hosting, worm-resilience-patterns]
-verified: 2026-11-28
+verified: 2026-12-05
 sources:
   - { title: "Maintenance Mode", url: "https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html", publisher: "SporeStack", date: "2026-11-07" }
   - { title: "AI agents: autonomous provisioning", url: "https://eqvps.com/en/docs/agents", publisher: "EQVPS" }
   - { title: "Dollynator", url: "https://github.com/Tribler/Dollynator", publisher: "TU Delft Tribler lab" }
   - { title: "dstack", url: "https://github.com/Dstack-TEE/dstack", publisher: "GitHub" }
   - { title: "Public API Changelog", url: "https://api.sporestack.com/changelog", publisher: "SporeStack", date: "2026-11-18" }
+  - { title: "SporeStack", url: "https://sporestack.com/", publisher: "SporeStack", date: "2026-12-05" }
   - { title: "AI models may be capable of self-replicating without access to a datacenter", url: "https://www.anthropic.com/research/self-replicating-ai", publisher: "Anthropic", date: "2026-10-12" }
   - { title: "Joint operation by police and NCSC takes down major botnet", url: "https://www.ncsc.nl/en/news/joint-operation-by-police-and-ncsc-takes-down-major-botnet", publisher: "NCSC-NL", date: "2026-06-02" }
   - { title: "SoK: P2PWNED — Modeling and Evaluating the Resilience of Peer-to-Peer Botnets", url: "https://www.christian-rossow.de/publications/p2pwned-ieee2013.pdf", publisher: "IEEE S&P", date: "2013-05" }
