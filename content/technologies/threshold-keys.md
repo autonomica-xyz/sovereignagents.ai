@@ -8,13 +8,18 @@ components:
   - { name: "FROST (RFC 9591)", what: "t-of-n Schnorr threshold signatures that look like ordinary signatures; fits Bitcoin Taproot and Nostr keys.", maturity: production, url: "https://www.rfc-editor.org/rfc/rfc9591" }
   - { name: "FROSTR", what: "Splits a Nostr secret key into FROST shares that co-sign over Nostr; the public key stays the same.", maturity: early, url: "https://frostr.org/" }
   - { name: "NEAR MPC / Chain Signatures", what: "A network of nodes that signs for NEAR contracts on many chains; used by Shade Agents.", maturity: production, url: "https://www.near.org/blog/shade-agents-the-first-truly-autonomous-ai-agents" }
-  - { name: "dstack on-chain KMS", what: "Key-release policy for TEE apps held in a smart contract rather than by the cloud operator.", maturity: early, url: "https://github.com/Dstack-TEE/dstack" }
+  - { name: "dstack on-chain KMS", what: "Key-release policy for TEE apps held in a smart contract rather than by the cloud operator. Release v0.6.7, published 1 December 2026, measures the app key epoch.", maturity: early, url: "https://github.com/Dstack-TEE/dstack" }
+  - { name: "Lit Chipotle", what: "On-chain key orchestration with a TEE root of trust. Keychain 2.4.1 (1 December 2026) requires agents to name the vaults they accept. The hosted Agent Keychain app was retired the same day.", maturity: early, url: "https://github.com/LIT-Protocol/chipotle" }
 organs: [keys, memory, immune-system]
-verified: 2026-11-27
+verified: 2026-12-05
 sources:
   - { title: "RFC 9591", url: "https://www.rfc-editor.org/rfc/rfc9591", publisher: "IETF", date: "2024-06" }
   - { title: "Shade Agents", url: "https://www.near.org/blog/shade-agents-the-first-truly-autonomous-ai-agents", publisher: "NEAR" }
   - { title: "near/mpc changelog, 3.19.0", url: "https://github.com/near/mpc/blob/main/CHANGELOG.md", publisher: "GitHub", date: "2026-11-12" }
+  - { title: "near/mpc 3.20.0", url: "https://github.com/near/mpc/releases/tag/3.20.0", publisher: "GitHub", date: "2026-12-04" }
+  - { title: "dstack v0.6.7", url: "https://github.com/Dstack-TEE/dstack/releases/tag/v0.6.7", publisher: "GitHub", date: "2026-12-01" }
+  - { title: "Chipotle Keychain 2.4.1", url: "https://github.com/LIT-Protocol/chipotle/commit/f5a621e900", publisher: "GitHub", date: "2026-12-01" }
+  - { title: "Chipotle PR #777, retires Agent Keychain", url: "https://github.com/LIT-Protocol/chipotle/pull/777", publisher: "GitHub", date: "2026-12-01" }
   - { title: "Phala November Detailed Incident Report", url: "https://phala.com/posts/phala-november-detailed-incident-report", publisher: "Phala", date: "2026-11-23" }
   - { title: "Sovereign Agent Framework: architecture", url: "https://framework.freysa.ai/sovereign-agents-framework/architecture", publisher: "Freysa" }
 ---
@@ -27,9 +32,11 @@ On-chain key management moves the decision "which code gets this key" from an op
 
 ## Why it matters
 
-A key held whole in one place can be seized from that place. NEAR's Shade Agents show the pattern: each TEE worker makes a fresh key at boot, proves its code hash to the agent's contract, and the contract requests signatures from the MPC network. Losing a worker loses nothing.[^near] Release 3.19.0 of that network, published 12 November 2026, removed ECDSA presignatures, closing a TEE-rollback share-leak path; a later 3.19.1 patch is testnet-only.[^mpc]
+A key held whole in one place can be seized from that place. NEAR's Shade Agents show the pattern: each TEE worker makes a fresh key at boot, proves its code hash to the agent's contract, and the contract requests signatures from the MPC network. Losing a worker loses nothing.[^near] Release 3.19.0 of that network, published 12 November 2026, removed ECDSA presignatures, closing a TEE-rollback share-leak path; a later 3.19.1 patch is testnet-only. Release 3.20.0, published 4 December 2026, moves the MPC nodes onto dstack 0.6.5, removes kickout, accepts a new participant set on votes from a threshold of current participants rather than from every proposed participant, deletes old keyshares, and drops the default triple batch size from 64 to 16.[^mpc]
 
 The November 2026 Phala breach is the clearest evidence for on-chain policy. The attacker took the legacy KMS root key; apps "on the on-chain KMS" were listed as not affected, and Phala now recommends a KMS "whose release policy the host operator cannot change".[^phala]
+
+Lit Protocol's Chipotle line is a different on-chain key-orchestration path, with a TEE root of trust. A 1 December 2026 commit labelled Keychain 2.4.1 requires agents to name the vaults they accept, and has the SDK verify AMD SEV-SNP endpoints. The same day, pull request #777 retired the hosted Agent Keychain app, leaving a recovery window; the Chipotle signing network itself was not removed.[^lit]
 
 ## What is missing
 
@@ -38,6 +45,7 @@ The November 2026 Phala breach is the clearest evidence for on-chain policy. The
 
 [^frost]: IETF RFC 9591. <https://www.rfc-editor.org/rfc/rfc9591>
 [^near]: NEAR, "Shade Agents". <https://www.near.org/blog/shade-agents-the-first-truly-autonomous-ai-agents>
-[^mpc]: near/mpc changelog, 3.19.0, 12 Nov 2026. <https://github.com/near/mpc/blob/main/CHANGELOG.md>
+[^mpc]: near/mpc changelog, 3.19.0, 12 Nov 2026; release 3.20.0, 4 Dec 2026. <https://github.com/near/mpc/blob/main/CHANGELOG.md> <https://github.com/near/mpc/releases/tag/3.20.0>
+[^lit]: LIT-Protocol/chipotle, commit f5a621e900 and PR #777, 1 Dec 2026. <https://github.com/LIT-Protocol/chipotle/commit/f5a621e900> <https://github.com/LIT-Protocol/chipotle/pull/777>
 [^phala]: Phala, 23 Nov 2026. <https://phala.com/posts/phala-november-detailed-incident-report>
 [^freysa]: Freysa, Sovereign Agent Framework architecture. <https://framework.freysa.ai/sovereign-agents-framework/architecture>

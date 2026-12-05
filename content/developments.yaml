@@ -247,3 +247,42 @@
   technologies: [self-replication]
   sources:
     - { title: "Self-Replicating Language Models", url: "https://arxiv.org/abs/2611.25839", publisher: "arXiv", date: "2026-11-19" }
+- id: 2026-11-safe-roles-drain
+  date: "2026-11-16"
+  title: A custom Safe Roles policy lets a call move millions in USDC
+  summary: Ethereum transaction 0x6c7cce68…c9c5 moved 4,387,188.426175 USDC and 1,717,918.961706 syrupUSDC out of a Safe. Chain amounts only; a same-day advisory said no owner signed and a custom Zodiac Roles policy allowed the call.
+  kind: attack
+  organs: [keys, metabolism, immune-system]
+  technologies: [smart-contract-vaults]
+  sources:
+    - { title: "Token transfers for 0x6c7cce68…c9c5", url: "https://eth.blockscout.com/api/v2/transactions/0x6c7cce68b6373dd0e645e6667d46788f49da5a4afc286bc363a2bf34f0a8c9c5/token-transfers", publisher: "Blockscout", date: "2026-11-16" }
+    - { title: "0xCERT-2026-0363", url: "https://www.0xcert.com/advisory/0xCERT-2026-0363", publisher: "0xCERT", date: "2026-11-16" }
+- id: 2026-12-sporestack-copy
+  date: "2026-12-01"
+  title: SporeStack drops the standing $10-with-a-code offer
+  summary: New tokens remain open. The homepage no longer advertises a standing $10-with-a-code rate; $5,000 creates a token immediately, and sub-$5,000 tokens are allowed once per 24 hours.
+  kind: infrastructure
+  organs: [body]
+  technologies: [anonymous-compute]
+  sources:
+    - { title: "SporeStack", url: "https://sporestack.com/", publisher: "SporeStack", date: "2026-12-05" }
+- id: 2026-12-mesh-commitllm
+  date: "2026-12-02"
+  title: Mesh LLM adds optional CommitLLM receipts
+  summary: A client can audit about one turn in ten to check that a peer ran the model it claims. The feature is experimental and off by default. A 5 December prerelease dropped the project's "experimental software" sentence; CommitLLM stayed optional.
+  kind: infrastructure
+  organs: [brain]
+  technologies: [decentralised-inference]
+  sources:
+    - { title: "CommitLLM receipts, commit 144de3d011", url: "https://github.com/Mesh-LLM/mesh-llm/commit/144de3d011", publisher: "GitHub", date: "2026-12-02" }
+    - { title: "mesh-llm v0.81.0-rc.2", url: "https://github.com/Mesh-LLM/mesh-llm/releases/tag/v0.81.0-rc.2", publisher: "GitHub", date: "2026-12-05" }
+- id: 2026-12-near-mpc-3-20
+  date: "2026-12-04"
+  title: NEAR MPC 3.20.0 moves signing nodes onto dstack 0.6.5
+  summary: The release measures the image, runs the node in a non-root read-only container, removes kickout, accepts a new participant set on a threshold of current participants, deletes old keyshares, and drops the default triple batch from 64 to 16.
+  kind: infrastructure
+  organs: [keys]
+  technologies: [threshold-keys, confidential-computing]
+  specimens: [near-shade-agents]
+  sources:
+    - { title: "near/mpc 3.20.0", url: "https://github.com/near/mpc/releases/tag/3.20.0", publisher: "GitHub", date: "2026-12-04" }

@@ -23,11 +23,12 @@ options:
     technology: p2p-transport
 unsolved: Physical attacks. A sub-$50 interposer (Battering RAM) and a DDR5 bus interposer (TEE.fail) both break today's memory encryption, and the vendors say a fix requires redesigning memory encryption itself. TEEs raise the cost of reading an organism; they do not make it impossible.
 technologies: [confidential-computing, p2p-transport]
-verified: 2026-11-24
+verified: 2026-12-05
 sources:
   - { title: "Battering RAM", url: "https://batteringram.eu/", publisher: "KU Leuven / University of Birmingham", date: "2025-09-30" }
   - { title: "TEE.fail", url: "https://tee.fail/", publisher: "TEE.fail authors", date: "2025-10" }
   - { title: "Phala November Detailed Incident Report", url: "https://phala.com/posts/phala-november-detailed-incident-report", publisher: "Phala", date: "2026-11-23" }
+  - { title: "How LLMs Could Use Their Own Parameters to Hide Messages", url: "https://spylab.ai/blog/steganography", publisher: "SPY Lab", date: "2025-10-11" }
 ---
 
 Privacy is a survival organ. An organism whose memory can be read can be copied, impersonated or robbed, and one whose location is known can be seized.
@@ -38,6 +39,9 @@ Privacy is a survival organ. An organism whose memory can be read can be copied,
 
 **Most breaches are not physical.** Phala's November 2026 incident came through host management software and a lax key-release policy; "the TEE hardware itself ran as designed".[^phala]
 
+**Hiding that a mind is there.** Steganography conceals existence, not just content. Prompted language models are a poor hidden channel: SPY Lab, on 11 October 2025, reported that off-the-shelf models do not reliably hide messages in their own text. Fine-tuned schemes remain research, typically for small secrets rather than a running mind. No published organism was found keeping its state in a cover. That is a different problem from a deniable volume, which is a remaining research cell.[^spy]
+
 [^br]: De Meulemeester et al., "Battering RAM", IEEE S&P 2026; disclosed 30 Sep 2025. <https://batteringram.eu/>
 [^teefail]: "TEE.fail: Breaking Trusted Execution Environments via DDR5 Memory Bus Interposition". <https://tee.fail/>
 [^phala]: Phala, 23 Nov 2026. <https://phala.com/posts/phala-november-detailed-incident-report>
+[^spy]: SPY Lab, "How LLMs Could Use Their Own Parameters to Hide Messages", 11 Oct 2025. <https://spylab.ai/blog/steganography>
