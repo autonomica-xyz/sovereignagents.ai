@@ -286,3 +286,22 @@
   specimens: [near-shade-agents]
   sources:
     - { title: "near/mpc 3.20.0", url: "https://github.com/near/mpc/releases/tag/3.20.0", publisher: "GitHub", date: "2026-12-04" }
+- id: 2026-12-sporestack-token-deletion
+  date: "2026-12-06"
+  title: SporeStack publishes rules for deleting idle tokens
+  summary: The homepage now lists deletion for tokens banned 90+ days, unused a year with under $1, or unused three years with any balance, and announces a not-yet-active rule for tokens never used after 90 days. "Not used" means no active servers and no paid invoices.
+  kind: infrastructure
+  organs: [body]
+  technologies: [anonymous-compute]
+  sources:
+    - { title: "SporeStack", url: "https://sporestack.com/", publisher: "SporeStack", date: "2026-12-06" }
+- id: 2026-12-ci-end-to-end-checks
+  date: "2026-12-07"
+  title: Confidential inference directory counts its first end-to-end verified checks
+  summary: confidentialinference.net listed 12 providers and 95 models, with 10 of 107 checks end-to-end verified and one provider, Confidential AI, verified at the cluster. That provider's page still showed 0 of 1 catalog models with an explicit check. On 27 November none was attested.
+  kind: infrastructure
+  organs: [membrane, brain]
+  technologies: [confidential-computing, decentralised-inference]
+  sources:
+    - { title: "Attestation", url: "https://confidentialinference.net/attestation", publisher: "confidentialinference.net", date: "2026-12-07" }
+    - { title: "Confidential AI provider record", url: "https://confidentialinference.net/providers/confidentialai", publisher: "confidentialinference.net", date: "2026-12-07" }

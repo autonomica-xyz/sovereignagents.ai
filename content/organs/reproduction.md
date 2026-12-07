@@ -22,8 +22,12 @@ options:
     maturity: early
     note: Publishing code as signed, hash-addressed blobs removes the single repository as a point of failure.
     technology: nostr-blossom
+  - name: Hash-pinned constitution for children
+    maturity: experimental
+    note: Conway Automaton writes a constitution and its SHA-256 into each child and keeps the reference in the parent's database. The parent can rewrite both.
+    technology: tamper-evident-constitution
 unsolved: Self-authorised succession. Every tracked system's upgrades are still approved by a developer, a DAO or a contract owner. No organism upgrades itself through a quorum of its own keys alone.
-technologies: [self-replication, nostr-blossom]
+technologies: [self-replication, nostr-blossom, tamper-evident-constitution]
 verified: 2026-11-24
 sources:
   - { title: "Language Models Can Autonomously Hack and Self-Replicate", url: "https://arxiv.org/abs/2605.06760", publisher: "Palisade Research (arXiv)", date: "2026-05-07" }

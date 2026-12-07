@@ -11,7 +11,7 @@ threat: Host seizure, account termination, provider KYC, and the loss of the few
 options:
   - name: Crypto-paid VPS bought through an API
     maturity: early
-    note: SporeStack was the archetype. It stopped new signups on 7 Nov 2026 after abuse, then reopened new tokens on 18 Nov. A 5 December 2026 homepage read shows $5,000 still creates a token immediately; the standing $10-with-a-code offer, already gone when noted on 1 December, remains absent, and sub-$5,000 tokens are allowed once per 24 hours. EQVPS publishes a guide for agents to register, pay in crypto and order servers over MCP.
+    note: SporeStack was the archetype. It stopped new signups on 7 Nov 2026 after abuse, then reopened new tokens on 18 Nov. A 5 December 2026 homepage read shows $5,000 still creates a token immediately; the standing $10-with-a-code offer, already gone when noted on 1 December, remains absent, and sub-$5,000 tokens are allowed once per 24 hours. From 6 December the homepage lists rules for deleting idle tokens. EQVPS publishes a guide for agents to register, pay in crypto and order servers over MCP.
     technology: anonymous-compute
   - name: Decentralised compute markets
     maturity: early
@@ -29,16 +29,21 @@ options:
     maturity: research
     note: Peer overlays, signed updates, deterministic rendezvous and rotating ingress, applied only to volunteer, rented or owned machines.
     technology: worm-resilience-patterns
+  - name: Owned hardware at a person's address
+    maturity: early
+    note: An always-on mini PC costs a few dollars a year in power and needs no provider account. The lease, utility and internet accounts stay in one person's name; no agent holds its own premises.
+    technology: home-lab-hosting
 unsolved: There is no confidential-compute provider an organism can rent with Lightning or ecash and no account. Anonymous hosts lack TEEs, and TEE hosts require accounts.
-technologies: [anonymous-compute, confidential-computing, stealth-hosting, worm-resilience-patterns]
-verified: 2026-12-05
+technologies: [anonymous-compute, confidential-computing, stealth-hosting, worm-resilience-patterns, home-lab-hosting]
+verified: 2026-12-07
 sources:
   - { title: "Maintenance Mode", url: "https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html", publisher: "SporeStack", date: "2026-11-07" }
   - { title: "AI agents: autonomous provisioning", url: "https://eqvps.com/en/docs/agents", publisher: "EQVPS" }
   - { title: "Dollynator", url: "https://github.com/Tribler/Dollynator", publisher: "TU Delft Tribler lab" }
   - { title: "dstack", url: "https://github.com/Dstack-TEE/dstack", publisher: "GitHub" }
   - { title: "Public API Changelog", url: "https://api.sporestack.com/changelog", publisher: "SporeStack", date: "2026-11-18" }
-  - { title: "SporeStack", url: "https://sporestack.com/", publisher: "SporeStack", date: "2026-12-05" }
+  - { title: "SporeStack", url: "https://sporestack.com/", publisher: "SporeStack", date: "2026-12-07" }
+  - { title: "Hausdurchsuchung", url: "https://artikel5ev.de/2024/08/20/hausdurchsuchung/", publisher: "Artikel 5 e.V.", date: "2024-08-20" }
   - { title: "AI models may be capable of self-replicating without access to a datacenter", url: "https://www.anthropic.com/research/self-replicating-ai", publisher: "Anthropic", date: "2026-10-12" }
   - { title: "Joint operation by police and NCSC takes down major botnet", url: "https://www.ncsc.nl/en/news/joint-operation-by-police-and-ncsc-takes-down-major-botnet", publisher: "NCSC-NL", date: "2026-06-02" }
   - { title: "SoK: P2PWNED — Modeling and Evaluating the Resilience of Peer-to-Peer Botnets", url: "https://www.christian-rossow.de/publications/p2pwned-ieee2013.pdf", publisher: "IEEE S&P", date: "2013-05" }
@@ -56,6 +61,9 @@ A body is rented, never owned. The organism survives by making every individual 
 
 **The designs that keep a pool together are older than the agent use case.** [Resilience patterns from worms](/technology/worm-resilience-patterns/) — signed updates, a rendezvous that can be recomputed, a centre-less overlay, a name that can move, a directory that verifies who belongs — were measured in historical peer networks. They translate to volunteer pools, rented VMs and owned devices; they do not depend on taking a machine without the owner's say.
 
+**A body it owns still has a landlord.** [Home-lab hosting](/technology/home-lab-hosting/) removes the provider: an idle mini PC draws a few watts, and the weights sit on hardware its person owns. It does not remove the address. The lease, the power and the internet account are one person's, and in August 2024 a German Tor-relay association had a board member's home searched because the association had no premises of its own.[^a5] No published agent holds its own premises, power and uplink.
+
+[^a5]: Artikel 5 e.V., "Hausdurchsuchung", 20 Aug 2024. <https://artikel5ev.de/2024/08/20/hausdurchsuchung/>
 [^spore]: SporeStack, "Maintenance Mode", 7 Nov 2026. <https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html>
 [^eqvps]: EQVPS, "AI agents: autonomous provisioning". <https://eqvps.com/en/docs/agents>
 [^dolly]: Tribler lab, Dollynator (last commit 16 Jul 2020). <https://github.com/Tribler/Dollynator>

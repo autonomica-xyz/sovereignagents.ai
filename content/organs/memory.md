@@ -18,13 +18,19 @@ options:
     maturity: production
     note: Blossom stores signed, hash-addressed blobs on any number of independent servers.
     technology: nostr-blossom
+  - name: Constitution pinned by hash
+    maturity: experimental
+    note: Conway Automaton hashes each child's constitution, but the reference hash lives in the parent's database. No published agent refuses to act on a changed constitution.
+    technology: tamper-evident-constitution
 unsolved: Safe migration. Restoring sealed state onto a new body while proving that the old body is gone (anti-twin) has no working implementation for TEE agents.
-technologies: [threshold-keys, nostr-blossom]
+technologies: [threshold-keys, nostr-blossom, tamper-evident-constitution]
 verified: 2026-11-24
 sources:
   - { title: "Phala November Detailed Incident Report", url: "https://phala.com/posts/phala-november-detailed-incident-report", publisher: "Phala", date: "2026-11-23" }
   - { title: "Blossom", url: "https://github.com/hzrd149/blossom", publisher: "GitHub" }
   - { title: "dstack", url: "https://github.com/Dstack-TEE/dstack", publisher: "GitHub" }
+  - { title: "src/replication/constitution.ts", url: "https://github.com/Conway-Research/automaton/blob/main/src/replication/constitution.ts", publisher: "Conway Research", date: "2026-12-07" }
+  - { title: "Rekor log API", url: "https://rekor.sigstore.dev/api/v1/log", publisher: "Sigstore", date: "2026-12-07" }
 ---
 
 An organism that cannot restore itself is one hardware failure from death. Memory is what makes a new body the same organism.
@@ -35,5 +41,9 @@ An organism that cannot restore itself is one hardware failure from death. Memor
 
 **One live copy.** Restoring from backup creates a second instance unless the old one is provably gone. Two instances with the same keys can double-spend and contradict each other. No deployed TEE agent yet proves to counterparties that only one copy is alive.
 
+**The inherited rules are only as fixed as their checker.** A constitution is the part of memory every body starts from. Conway Automaton hashes the constitution it gives each child, but stores the reference hash in the parent's own database, so whoever holds the parent can change both.[^conway] Sigstore's Rekor log held over four billion entries on 7 December 2026 and makes a rewrite visible; it does not refuse one.[^rekor] A constitution binds only when peers pin its genesis hash and the running agent refuses on mismatch. See [tamper-evident constitutions](/technology/tamper-evident-constitution/).
+
+[^conway]: Conway Research, automaton, `src/replication/constitution.ts`, read 7 Dec 2026. <https://github.com/Conway-Research/automaton/blob/main/src/replication/constitution.ts>
+[^rekor]: Sigstore, Rekor log API, read 7 Dec 2026. <https://rekor.sigstore.dev/api/v1/log>
 [^phala]: Phala, "Phala November Detailed Incident Report", 23 Nov 2026. <https://phala.com/posts/phala-november-detailed-incident-report>
 [^blossom]: Blossom specification. <https://github.com/hzrd149/blossom>
