@@ -24,7 +24,7 @@ options:
     technology: tamper-evident-constitution
 unsolved: Safe migration. Restoring sealed state onto a new body while proving that the old body is gone (anti-twin) has no working implementation for TEE agents.
 technologies: [threshold-keys, nostr-blossom, tamper-evident-constitution]
-verified: 2026-11-24
+verified: 2026-12-07
 sources:
   - { title: "Phala November Detailed Incident Report", url: "https://phala.com/posts/phala-november-detailed-incident-report", publisher: "Phala", date: "2026-11-23" }
   - { title: "Blossom", url: "https://github.com/hzrd149/blossom", publisher: "GitHub" }

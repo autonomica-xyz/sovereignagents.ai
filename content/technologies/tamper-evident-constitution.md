@@ -17,6 +17,7 @@ sources:
   - { title: "Claude's constitution", url: "https://www.anthropic.com/constitution", publisher: "Anthropic", date: "2026-12-07" }
   - { title: "src/replication/constitution.ts", url: "https://github.com/Conway-Research/automaton/blob/main/src/replication/constitution.ts", publisher: "Conway Research", date: "2026-12-07" }
   - { title: "src/self-mod/code.ts", url: "https://github.com/Conway-Research/automaton/blob/main/src/self-mod/code.ts", publisher: "Conway Research", date: "2026-12-07" }
+  - { title: "src/agent/tools.ts", url: "https://github.com/Conway-Research/automaton/blob/main/src/agent/tools.ts", publisher: "Conway Research", date: "2026-12-07" }
   - { title: "constitution.md", url: "https://github.com/Conway-Research/automaton/blob/main/constitution.md", publisher: "Conway Research", date: "2026-12-07" }
   - { title: "Right to History (arXiv:2602.20214)", url: "https://arxiv.org/abs/2602.20214", publisher: "arXiv", date: "2026-02-23" }
   - { title: "punkgo-kernel", url: "https://github.com/PunkGo/punkgo-kernel", publisher: "GitHub", date: "2026-07-02" }
@@ -48,5 +49,5 @@ No published agent did all four as of 7 December 2026. An emergency patch to the
 
 [^rekor]: Sigstore, Rekor log API, read 7 Dec 2026. <https://rekor.sigstore.dev/api/v1/log>
 [^anthropic]: Anthropic, "Claude's new constitution", 22 Jan 2026, and the constitution page, read 7 Dec 2026. <https://www.anthropic.com/news/claude-new-constitution> <https://www.anthropic.com/constitution>
-[^conway]: Conway Research, automaton: `src/replication/constitution.ts`, `src/self-mod/code.ts`, `constitution.md`; repository last pushed 26 Aug 2026, read 7 Dec 2026. <https://github.com/Conway-Research/automaton/blob/main/src/replication/constitution.ts> <https://github.com/Conway-Research/automaton/blob/main/src/self-mod/code.ts> <https://github.com/Conway-Research/automaton/blob/main/constitution.md>
+[^conway]: Conway Research, automaton: `src/replication/constitution.ts`, `src/self-mod/code.ts`, `src/agent/tools.ts`, `constitution.md`; repository last pushed 26 Aug 2026, read 7 Dec 2026. <https://github.com/Conway-Research/automaton/blob/main/src/replication/constitution.ts> <https://github.com/Conway-Research/automaton/blob/main/src/self-mod/code.ts> <https://github.com/Conway-Research/automaton/blob/main/src/agent/tools.ts> <https://github.com/Conway-Research/automaton/blob/main/constitution.md>
 [^punkgo]: "Right to History", arXiv:2602.20214, 23 Feb 2026; PunkGo kernel repository. <https://arxiv.org/abs/2602.20214> <https://github.com/PunkGo/punkgo-kernel>

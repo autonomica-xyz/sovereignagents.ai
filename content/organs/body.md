@@ -11,7 +11,7 @@ threat: Host seizure, account termination, provider KYC, and the loss of the few
 options:
   - name: Crypto-paid VPS bought through an API
     maturity: early
-    note: SporeStack was the archetype. It stopped new signups on 7 Nov 2026 after abuse, then reopened new tokens on 18 Nov. A 5 December 2026 homepage read shows $5,000 still creates a token immediately; the standing $10-with-a-code offer, already gone when noted on 1 December, remains absent, and sub-$5,000 tokens are allowed once per 24 hours. From 6 December the homepage lists rules for deleting idle tokens. EQVPS publishes a guide for agents to register, pay in crypto and order servers over MCP.
+    note: SporeStack was the archetype. It stopped new signups on 7 Nov 2026 after abuse, then reopened new tokens on 18 Nov. A 5 December 2026 homepage read shows $5,000 still creates a token immediately; the standing $10-with-a-code offer, already gone when noted on 1 December, remains absent, and sub-$5,000 tokens are allowed once per 24 hours. As of 6 December the homepage lists rules for deleting idle tokens. EQVPS publishes a guide for agents to register, pay in crypto and order servers over MCP.
     technology: anonymous-compute
   - name: Decentralised compute markets
     maturity: early
@@ -31,7 +31,7 @@ options:
     technology: worm-resilience-patterns
   - name: Owned hardware at a person's address
     maturity: early
-    note: An always-on mini PC costs a few dollars a year in power and needs no provider account. The lease, utility and internet accounts stay in one person's name; no agent holds its own premises.
+    note: An idle always-on mini PC costs a few dollars a year in power and needs no provider account. The lease, utility and internet accounts stay in one person's name; no agent holds its own premises.
     technology: home-lab-hosting
 unsolved: There is no confidential-compute provider an organism can rent with Lightning or ecash and no account. Anonymous hosts lack TEEs, and TEE hosts require accounts.
 technologies: [anonymous-compute, confidential-computing, stealth-hosting, worm-resilience-patterns, home-lab-hosting]

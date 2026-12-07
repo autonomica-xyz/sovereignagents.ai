@@ -23,7 +23,7 @@ options:
     note: Private bearer tokens. The mint or federation is a custodian.
     technology: ecash
 unsolved: Income. No tracked organism covers its own inference and hosting from services it sells. Botto, the strongest earner, sells art through a human-governed DAO.
-technologies: [lightning-l402, x402, ecash]
+technologies: [lightning-l402, x402, ecash, home-lab-hosting]
 verified: 2026-12-05
 sources:
   - { title: "L402", url: "https://docs.lightning.engineering/the-lightning-network/l402", publisher: "Lightning Labs" }
