@@ -10,7 +10,7 @@ components:
   - { name: "Confidential inference APIs", what: "Hosted models in GPU TEEs with attestation; private from the operator, but the operator can still refuse service.", maturity: early, url: "https://confidentialinference.net" }
   - { name: "Metered open-weight APIs", what: "A 70B-class model already fits a $1/day budget at prices observed on 27 Nov 2026; a 24/7 rented GPU does not.", maturity: production, url: "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct" }
 organs: [brain]
-verified: 2026-12-05
+verified: 2026-12-07
 sources:
   - { title: "Language Models Can Autonomously Hack and Self-Replicate", url: "https://arxiv.org/abs/2605.06760", publisher: "Palisade Research (arXiv)", date: "2026-05-07" }
   - { title: "NVIDIA to acquire Hugging Face", url: "https://nvidianews.nvidia.com/news/nvidia-to-acquire-hugging-face", publisher: "NVIDIA", date: "2026-09-03" }
@@ -19,7 +19,9 @@ sources:
   - { title: "mesh-llm v0.81.0-rc.2", url: "https://github.com/Mesh-LLM/mesh-llm/releases/tag/v0.81.0-rc.2", publisher: "GitHub", date: "2026-12-05" }
   - { title: "Mesh LLM public mesh", url: "https://public.meshllm.cloud", publisher: "Mesh LLM", date: "2026-11-27" }
   - { title: "Mesh LLM (wiki watch, 22 and 27 Nov snapshots; later CommitLLM and rc.2 notes)", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/mesh-llm.md", publisher: "sovereign-agents-research", date: "2026-12-05" }
-  - { title: "confidentialinference.net", url: "https://confidentialinference.net", publisher: "confidentialinference.net", date: "2026-12-05" }
+  - { title: "confidentialinference.net", url: "https://confidentialinference.net", publisher: "confidentialinference.net", date: "2026-12-07" }
+  - { title: "Attestation", url: "https://confidentialinference.net/attestation", publisher: "confidentialinference.net", date: "2026-12-07" }
+  - { title: "Confidential AI provider record", url: "https://confidentialinference.net/providers/confidentialai", publisher: "confidentialinference.net", date: "2026-12-07" }
   - { title: "The cost of a dollar-a-day agent", url: "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct", publisher: "OpenRouter", date: "2026-11-27" }
 ---
 
@@ -37,7 +39,7 @@ Weight distribution is also concentrating. On 3 September 2026 NVIDIA announced 
 
 Mesh LLM's public mesh, read on 27 November 2026, listed 18 nodes, 365.4 GB of pooled memory and 35 models, up from 16 nodes, 285.4 GB and 34 models on 22 November. That snapshot was not re-counted for this update.[^mesh][^meshwiki] On 2 December 2026, commit `144de3d011` added CommitLLM receipts: a client can check that a peer ran the model it claims, not a cheaper quantisation, by auditing about one turn in ten on its own CPU, without a copy of the model, and a peer that fails a provable check is blocked for seven days. The feature is experimental, and every setting is off by default. Prerelease v0.81.0-rc.2, published 5 December 2026, dropped the project's own "experimental software" sentence from the README; CommitLLM itself remains experimental and off by default.[^commitllm]
 
-Pooled inference across strangers' GPUs exposes every prompt to every machine that holds a slice of the model. Confidential inference fixes privacy but reintroduces a provider who can cut the organism off. A public directory, confidentialinference.net, listed 12 such providers and 88 models on 5 December 2026, with one provider, Confidential AI, marked attested. On 27 November it listed 13 providers and 82 models, with none attested.[^cidir]
+Pooled inference across strangers' GPUs exposes every prompt to every machine that holds a slice of the model. Confidential inference fixes privacy but reintroduces a provider who can cut the organism off. A public directory, confidentialinference.net, listed 12 such providers and 95 models on 7 December 2026. One provider, Confidential AI, was end-to-end verified at the cluster, and 10 of 107 checks on the attestation page were end-to-end verified; that provider's page said 0 of 1 current catalog models had an explicit check. On 27 November the directory listed 13 providers and 82 models, with none attested.[^cidir]
 
 On metered APIs, a 70B-class open-weight model already fits a $1/day budget at prices observed on 27 November 2026; a GPU rented around the clock does not. See [The cost of a dollar-a-day agent](/technology/dollar-a-day-compute/).
 
@@ -46,4 +48,4 @@ On metered APIs, a 70B-class open-weight model already fits a $1/day budget at p
 [^mesh]: Mesh LLM public mesh, 27 Nov 2026. <https://public.meshllm.cloud>
 [^meshwiki]: The 22 November snapshot is recorded in the public research wiki's Mesh LLM page. <https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/mesh-llm.md>
 [^commitllm]: Mesh-LLM/mesh-llm, commit 144de3d011, 2 Dec 2026, and v0.81.0-rc.2, 5 Dec 2026. <https://github.com/Mesh-LLM/mesh-llm/commit/144de3d011> <https://github.com/Mesh-LLM/mesh-llm/releases/tag/v0.81.0-rc.2>
-[^cidir]: confidentialinference.net, accessed 5 Dec 2026; earlier read 27 Nov 2026. <https://confidentialinference.net>
+[^cidir]: confidentialinference.net, home page, attestation page and Confidential AI provider page, accessed 7 Dec 2026; earlier read 27 Nov 2026. <https://confidentialinference.net> <https://confidentialinference.net/attestation> <https://confidentialinference.net/providers/confidentialai>

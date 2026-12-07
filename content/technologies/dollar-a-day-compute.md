@@ -13,6 +13,8 @@ sources:
   - { title: "Vast.ai pricing", url: "https://www.vast.ai/pricing", publisher: "Vast.ai", date: "2026-11-27" }
   - { title: "llama-3.3-70b-instruct on OpenRouter", url: "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct", publisher: "OpenRouter", date: "2026-11-27" }
   - { title: "gpt-oss-120b on OpenRouter", url: "https://openrouter.ai/openai/gpt-oss-120b", publisher: "OpenRouter", date: "2026-11-27" }
+  - { title: "Apple Mac Mini M4 review", url: "https://www.notebookcheck.net/Apple-Mac-Mini-M4-review-Smaller-faster-and-louder.918832.0.html", publisher: "NotebookCheck", date: "2024-11-15" }
+  - { title: "Electric Power Monthly, Table 5.6.A", url: "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a", publisher: "U.S. EIA", date: "2026-09" }
   - { title: "The plunging price of thought", url: "https://epoch.ai/publications/the-plunging-price-of-thought", publisher: "Epoch AI", date: "2026-09-22" }
 ---
 
@@ -30,9 +32,10 @@ Epoch AI has reported that the cost of a given level of AI performance has been 
 
 ## Assessment
 
-The cheap path today is a metered API. That path reintroduces a provider who can refuse service and read prompts unless the call sits in a confidential enclave. The expensive path is a machine the organism rents by the hour. Closing that gap matters more than shaving another fraction of a cent off token prices. The agent's own habit of re-reading its context, not the headline rate, is what usually spends the budget.
+The cheap path today is a metered API. That path reintroduces a provider who can refuse service and read prompts unless the call sits in a confidential enclave. The expensive path is a machine the organism rents by the hour. Closing that gap matters more than shaving another fraction of a cent off token prices. The agent's own habit of re-reading its context, not the headline rate, is what usually spends the budget. A third path, a machine its person already owns, costs a few dollars a year in power at idle (about $50 a year at a constant 31.5 W load) and ties the body to one address; see [home-lab hosting](/technology/home-lab-hosting/).[^homelab]
 
 [^or70]: OpenRouter, llama-3.3-70b-instruct, accessed 27 Nov 2026. <https://openrouter.ai/meta-llama/llama-3.3-70b-instruct>
 [^or120]: OpenRouter, gpt-oss-120b, accessed 27 Nov 2026. <https://openrouter.ai/openai/gpt-oss-120b>
 [^vast]: Vast.ai pricing, accessed 27 Nov 2026. <https://www.vast.ai/pricing>
+[^homelab]: NotebookCheck, Mac Mini M4 review, 15 Nov 2024 (2.6 W idle, 31.5 W load average), at the U.S. EIA September 2026 residential average of 18.17 ¢/kWh. <https://www.notebookcheck.net/Apple-Mac-Mini-M4-review-Smaller-faster-and-louder.918832.0.html> <https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a>
 [^epoch]: Epoch AI, "The plunging price of thought", 22 Sep 2026. <https://epoch.ai/publications/the-plunging-price-of-thought>

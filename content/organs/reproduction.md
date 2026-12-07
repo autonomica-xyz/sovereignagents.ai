@@ -22,14 +22,19 @@ options:
     maturity: early
     note: Publishing code as signed, hash-addressed blobs removes the single repository as a point of failure.
     technology: nostr-blossom
+  - name: Hash-pinned constitution for children
+    maturity: experimental
+    note: Conway Automaton writes a constitution and its SHA-256 into each child and keeps the reference in the parent's database. The parent can rewrite both.
+    technology: tamper-evident-constitution
 unsolved: Self-authorised succession. Every tracked system's upgrades are still approved by a developer, a DAO or a contract owner. No organism upgrades itself through a quorum of its own keys alone.
-technologies: [self-replication, nostr-blossom]
-verified: 2026-11-24
+technologies: [self-replication, nostr-blossom, tamper-evident-constitution]
+verified: 2026-12-07
 sources:
   - { title: "Language Models Can Autonomously Hack and Self-Replicate", url: "https://arxiv.org/abs/2605.06760", publisher: "Palisade Research (arXiv)", date: "2026-05-07" }
   - { title: "Spore in the Wild", url: "https://arxiv.org/abs/2506.04236", publisher: "Hu and Rong (arXiv)", date: "2025-06" }
   - { title: "Dollynator", url: "https://github.com/Tribler/Dollynator", publisher: "TU Delft Tribler lab" }
   - { title: "Conway-Research/automaton", url: "https://github.com/Conway-Research/automaton", publisher: "GitHub" }
+  - { title: "src/replication/constitution.ts", url: "https://github.com/Conway-Research/automaton/blob/main/src/replication/constitution.ts", publisher: "Conway Research", date: "2026-12-07" }
 ---
 
 Replication is how an organism outlives any single body; succession is how it changes without handing someone else the steering wheel.

@@ -19,7 +19,7 @@ options:
     note: Running on TDX and SEV-SNP at different hosts means one break is survivable.
     technology: confidential-computing
 unsolved: Manipulation. Every drain on record so far went through the agent's reasoning or its permissions, not through broken cryptography, and no harness reliably resists adversarial input.
-technologies: [confidential-computing, threshold-keys]
+technologies: [confidential-computing, threshold-keys, tamper-evident-constitution]
 verified: 2026-11-24
 sources:
   - { title: "Human player outwits Freysa AI agent in $47,000 crypto challenge", url: "https://www.theblock.co/news/business/2024-11-29-human-player-outwits-freysa-ai-agent-in-47000-crypto-challenge-328747", publisher: "The Block", date: "2024-11-29" }
