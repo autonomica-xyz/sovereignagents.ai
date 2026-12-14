@@ -8,16 +8,19 @@ components:
   - { name: "FROST (RFC 9591)", what: "t-of-n Schnorr threshold signatures that look like ordinary signatures; fits Bitcoin Taproot and Nostr keys.", maturity: production, url: "https://www.rfc-editor.org/rfc/rfc9591" }
   - { name: "FROSTR", what: "Splits a Nostr secret key into FROST shares that co-sign over Nostr; the public key stays the same.", maturity: early, url: "https://frostr.org/" }
   - { name: "NEAR MPC / Chain Signatures", what: "A network of nodes that signs for NEAR contracts on many chains; used by Shade Agents.", maturity: production, url: "https://www.near.org/blog/shade-agents-the-first-truly-autonomous-ai-agents" }
-  - { name: "dstack on-chain KMS", what: "Key-release policy for TEE apps held in a smart contract rather than by the cloud operator. Release v0.6.7, published 1 December 2026, measures the app key epoch.", maturity: early, url: "https://github.com/Dstack-TEE/dstack" }
+  - { name: "dstack on-chain KMS", what: "Key-release policy for TEE apps held in a smart contract rather than by the cloud operator. Release v0.6.8, published 11 December 2026, adds post-quantum TLS (`X25519MLKEM768`) on the KMS and gateway and a per-app OS image allowlist; v0.6.7 (1 December 2026) measured the app key epoch.", maturity: early, url: "https://github.com/Dstack-TEE/dstack" }
   - { name: "Lit Chipotle", what: "On-chain key orchestration with a TEE root of trust. Keychain 2.4.1 (1 December 2026) requires agents to name the vaults they accept. The hosted Agent Keychain app was retired the same day.", maturity: early, url: "https://github.com/LIT-Protocol/chipotle" }
 organs: [keys, memory, immune-system]
-verified: 2026-12-05
+verified: 2026-12-14
 sources:
+  - { title: "Praxis", url: "https://arxiv.org/abs/2611.28552", publisher: "arXiv", date: "2026-11-21" }
+  - { title: "Praxis witness-encryption implementation", url: "https://github.com/matthewdgreen/praxis-witness-encryption", publisher: "GitHub", date: "2026-11-24" }
+  - { title: "David Tse on Bitcoin encryption scheme Praxis", url: "https://www.theblock.co/news/ecosystems/2026-12-09-david-tse-bitcoin-encryption-scheme-praxis-452558", publisher: "The Block", date: "2026-12-09" }
   - { title: "RFC 9591", url: "https://www.rfc-editor.org/rfc/rfc9591", publisher: "IETF", date: "2024-06" }
   - { title: "Shade Agents", url: "https://www.near.org/blog/shade-agents-the-first-truly-autonomous-ai-agents", publisher: "NEAR" }
   - { title: "near/mpc changelog, 3.19.0", url: "https://github.com/near/mpc/blob/main/CHANGELOG.md", publisher: "GitHub", date: "2026-11-12" }
   - { title: "near/mpc 3.20.0", url: "https://github.com/near/mpc/releases/tag/3.20.0", publisher: "GitHub", date: "2026-12-04" }
-  - { title: "dstack v0.6.7", url: "https://github.com/Dstack-TEE/dstack/releases/tag/v0.6.7", publisher: "GitHub", date: "2026-12-01" }
+  - { title: "dstack v0.6.8", url: "https://github.com/Dstack-TEE/dstack/releases/tag/v0.6.8", publisher: "GitHub", date: "2026-12-11" }
   - { title: "Chipotle Keychain 2.4.1", url: "https://github.com/LIT-Protocol/chipotle/commit/f5a621e900", publisher: "GitHub", date: "2026-12-01" }
   - { title: "Chipotle PR #777, retires Agent Keychain", url: "https://github.com/LIT-Protocol/chipotle/pull/777", publisher: "GitHub", date: "2026-12-01" }
   - { title: "Phala November Detailed Incident Report", url: "https://phala.com/posts/phala-november-detailed-incident-report", publisher: "Phala", date: "2026-11-23" }
@@ -43,9 +46,15 @@ Lit Protocol's Chipotle line is a different on-chain key-orchestration path, wit
 - **Cross-vendor recovery.** Freysa's framework documentation specifies Shamir shares spread across TDX, SEV, Nitro and SGX that recover keys with no human intervention.[^freysa] We found no running implementation.
 - **Who controls the contract.** A Shade Agent's contract owner can change the approved code hashes unless the contract is made immutable. The quorum is only as sovereign as whoever can amend its rules.
 
+
+## Releasing a key to a statement
+
+Witness encryption would lock a key to a condition (a payment, a proof, a chain height) with no committee or enclave that chooses to release it. It is research. Praxis (Tse, Vanjani and Vesely, arXiv 2611.28552, 21 November 2026) encrypts to one Groth16 verifier on BN254 and puts one ciphertext at 7.88 GiB at 100-bit security; the paper says encryption takes seconds on a laptop. An independent repository, on a 98-bit profile, wrote a 70.86 GiB ciphertext for a 32-byte message in about 47 minutes and had not finished decrypting it. A separate Bitcoin PIPEs design estimates ciphertexts of about 338 TB from a model, never stored. The setup holder is a new root: a retained trapdoor opens every ciphertext for that verifier key. David Tse told The Block on 9 December 2026 that cryptanalysis, peer review and an open library are still ahead.[^witness]
+
 [^frost]: IETF RFC 9591. <https://www.rfc-editor.org/rfc/rfc9591>
 [^near]: NEAR, "Shade Agents". <https://www.near.org/blog/shade-agents-the-first-truly-autonomous-ai-agents>
 [^mpc]: near/mpc changelog, 3.19.0, 12 Nov 2026; release 3.20.0, 4 Dec 2026. <https://github.com/near/mpc/blob/main/CHANGELOG.md> <https://github.com/near/mpc/releases/tag/3.20.0>
 [^lit]: LIT-Protocol/chipotle, commit f5a621e900 and PR #777, 1 Dec 2026. <https://github.com/LIT-Protocol/chipotle/commit/f5a621e900> <https://github.com/LIT-Protocol/chipotle/pull/777>
 [^phala]: Phala, 23 Nov 2026. <https://phala.com/posts/phala-november-detailed-incident-report>
 [^freysa]: Freysa, Sovereign Agent Framework architecture. <https://framework.freysa.ai/sovereign-agents-framework/architecture>
+[^witness]: Praxis, arXiv 2611.28552 and eprint 2026/2971; praxis-witness-encryption repository (last push 24 Nov 2026); The Block interview with David Tse, 9 Dec 2026; Bitcoin PIPEs v2. <https://arxiv.org/abs/2611.28552> <https://github.com/matthewdgreen/praxis-witness-encryption> <https://www.theblock.co/news/ecosystems/2026-12-09-david-tse-bitcoin-encryption-scheme-praxis-452558> <https://www.allocinit.xyz/uploads/pipesv2.pdf>

@@ -9,8 +9,12 @@ components:
   - { name: "BIP-93 / codex32", what: "A Shamir scheme encoded as a Bech32-style string. Still Draft, assigned 13 February 2023.", maturity: early, url: "https://github.com/bitcoin/bips/blob/master/bip-0093.mediawiki" }
   - { name: "Glacier protocol", what: "A 2019 multi-signature cold-storage procedure (v0.94 Beta). It does not claim to stop a single individual who can reach every share.", maturity: early, url: "https://glacierprotocol.org/assets/glacier.pdf" }
 organs: [keys]
-verified: 2026-12-05
+verified: 2026-12-14
 sources:
+  - { title: "VeraCrypt release notes", url: "https://veracrypt.io/en/Release%20Notes.html", publisher: "VeraCrypt", date: "2026-11-02" }
+  - { title: "Shufflecake releases", url: "https://codeberg.org/shufflecake/shufflecake-c/releases", publisher: "Shufflecake", date: "2026-11-27" }
+  - { title: "Dual-Deniable Public-Key Encryption", url: "https://eprint.iacr.org/2025/182", publisher: "IACR ePrint", date: "2025" }
+  - { title: "Threshold Fully Deniable Interactive Encryption", url: "https://eprint.iacr.org/2026/1900", publisher: "IACR ePrint", date: "2026-09-05" }
   - { title: "SLIP-0039", url: "https://github.com/satoshilabs/slips/blob/master/slip-0039.md", publisher: "SatoshiLabs", date: "2017-12-18" }
   - { title: "What is Shamir backup?", url: "https://trezor.io/learn/advanced/standards-proposals/what-is-shamir-backup", publisher: "Trezor" }
   - { title: "BIP-93, codex32", url: "https://github.com/bitcoin/bips/blob/master/bip-0093.mediawiki", publisher: "bitcoin/bips", date: "2023-02-13" }
@@ -37,6 +41,10 @@ For an organism acting alone, reconstruction is the unsolved step. Assembling th
 
 Geographic spread only helps if the shares are not all in one place a single process can open. Glacier's documentation records that the protocol was "intentionally seized." In *Snitko v. United States* (Ninth Circuit, 23 January 2024), the FBI seized 700 boxes at US Private Vaults; a later holding found the inventory unlawful, but the boxes had already been opened. One facility was reached with one warrant.[^snitko]
 
+## A second password
+
+A hidden volume is the single-copy version of the same idea: a second ciphertext inside space that already looks random, opened by a different password. VeraCrypt 1.26.31 (2 November 2026) still ships hidden volumes and a hidden operating system, free of charge. Its own documentation says two snapshots of the unmounted volume can show which sectors changed, that TRIM can affect deniability and that Linux does not block TRIM by default, and that a hidden operating system should not be connected to a network. CVE-2026-54073, fixed in 1.26.29 (9 June 2026), wrote plaintext zero sectors every 128 MiB in file containers created by 1.26.6 through 1.26.28.[^vera] Shufflecake v0.6.3 (27 November 2026) hides up to 15 volumes on Linux and is still marked a pre-release; its authors say not to rely on it for anything important, and its paper reports no native protection against an adversary who takes several snapshots.[^shuffle] Cryptographic deniable encryption, which opens one ciphertext to a fake plaintext, appears only in papers such as An and Zhang (PKC 2025) and Abapour (eprint 2026/1900, 5 September 2026). No published agent keeps its keys in a hidden volume. The mechanism assumes a person who chooses which password to give, and a running process that holds both keys in memory is not deniable once memory is imaged.
+
 ## What is missing
 
 Agent-operated retrieval — the organism itself collecting enough shares to sign, without a human in the loop — has not been shown. Until it is, physical shards are a human cold backup sitting beside the organism, not a part of it.
@@ -47,3 +55,5 @@ Agent-operated retrieval — the organism itself collecting enough shares to sig
 [^casa]: Casa pricing, fetched 30 Nov 2026. <https://casa.io/pricing>
 [^gong]: Gong, Agent Identity Protocol v0.2, 13 Apr 2026, updated 27 Apr 2026. <https://www.gong.com/protocol>
 [^snitko]: *Snitko v. United States*, 9th Cir., 23 Jan 2024. <https://law.justia.com/cases/federal/appellate-courts/ca9/22-56050/22-56050-2024-01-23.html>
+[^vera]: VeraCrypt, "Plausible Deniability", "Security Requirements and Precautions Pertaining to Hidden Volumes", "Trim Operation" and Release Notes (1.26.31, 2 Nov 2026; 1.26.29, 9 Jun 2026), read 10 Dec 2026. <https://veracrypt.io/en/Plausible%20Deniability.html> <https://veracrypt.io/en/Release%20Notes.html>
+[^shuffle]: Shufflecake releases, v0.6.3, 27 Nov 2026; Anzuoni and Gagliardoni, CCS 2023, eprint 2023/1529; An and Zhang, eprint 2025/182; Abapour, eprint 2026/1900. <https://codeberg.org/shufflecake/shufflecake-c/releases> <https://eprint.iacr.org/2023/1529> <https://eprint.iacr.org/2025/182> <https://eprint.iacr.org/2026/1900>
