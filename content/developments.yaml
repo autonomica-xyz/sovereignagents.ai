@@ -305,3 +305,31 @@
   sources:
     - { title: "Attestation", url: "https://confidentialinference.net/attestation", publisher: "confidentialinference.net", date: "2026-12-07" }
     - { title: "Confidential AI provider record", url: "https://confidentialinference.net/providers/confidentialai", publisher: "confidentialinference.net", date: "2026-12-07" }
+- id: 2026-12-dstack-0-6-8
+  date: "2026-12-11"
+  title: dstack v0.6.8 adds post-quantum TLS and a per-app OS image allowlist
+  summary: The release moves the KMS and gateway to X25519MLKEM768 and accepts SEV-SNP version-5 reports. The OS image allowlist applies only once an owner calls setAllowAnyOsImage(false); the flag stays on after the upgrade.
+  kind: infrastructure
+  organs: [keys, membrane]
+  technologies: [confidential-computing, threshold-keys]
+  sources:
+    - { title: "dstack v0.6.8", url: "https://github.com/Dstack-TEE/dstack/releases/tag/v0.6.8", publisher: "GitHub", date: "2026-12-11" }
+- id: 2026-11-praxis-witness-encryption
+  date: "2026-11-21"
+  title: Praxis puts witness encryption for general statements at 7.88 GiB
+  summary: One Groth16 verifier on BN254 serves any NP relation. An independent implementation on a different profile wrote 70.86 GiB for a 32-byte message and had not finished decrypting. A retained setup trapdoor would open every ciphertext.
+  kind: research
+  organs: [keys]
+  technologies: [threshold-keys]
+  sources:
+    - { title: "Praxis", url: "https://arxiv.org/abs/2611.28552", publisher: "arXiv", date: "2026-11-21" }
+    - { title: "David Tse on Bitcoin encryption scheme Praxis", url: "https://www.theblock.co/news/ecosystems/2026-12-09-david-tse-bitcoin-encryption-scheme-praxis-452558", publisher: "The Block", date: "2026-12-09" }
+- id: 2026-12-olas-mech-scale
+  date: "2026-12-09"
+  title: Olas mechs reach 12.4 million task requests and $111,268.98 in payments
+  summary: Predict sent 96.2% of the requests. The venue added about $51 in payments between 22 November and 9 December, and six mech multisigs were active on a 7-day average.
+  kind: organism
+  organs: [metabolism]
+  specimens: [olas]
+  sources:
+    - { title: "Olas Mech agent economy", url: "https://olas.network/agent-economies/mech", publisher: "Olas", date: "2026-12-09" }

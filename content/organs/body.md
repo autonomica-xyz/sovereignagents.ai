@@ -33,9 +33,13 @@ options:
     maturity: early
     note: An idle always-on mini PC costs a few dollars a year in power and needs no provider account. The lease, utility and internet accounts stay in one person's name; no agent holds its own premises.
     technology: home-lab-hosting
+  - name: Travel routers and phones
+    maturity: early
+    note: A router can run an agent harness for a few dollars a year in power, but the model stays at a provider or in a house; a phone can run a small local model inside a battery and a carrier account.
+    technology: mobile-embedded-hosts
 unsolved: There is no confidential-compute provider an organism can rent with Lightning or ecash and no account. Anonymous hosts lack TEEs, and TEE hosts require accounts.
-technologies: [anonymous-compute, confidential-computing, stealth-hosting, worm-resilience-patterns, home-lab-hosting]
-verified: 2026-12-07
+technologies: [anonymous-compute, confidential-computing, stealth-hosting, worm-resilience-patterns, home-lab-hosting, mobile-embedded-hosts]
+verified: 2026-12-14
 sources:
   - { title: "Maintenance Mode", url: "https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html", publisher: "SporeStack", date: "2026-11-07" }
   - { title: "AI agents: autonomous provisioning", url: "https://eqvps.com/en/docs/agents", publisher: "EQVPS" }
@@ -62,6 +66,8 @@ A body is rented, never owned. The organism survives by making every individual 
 **The designs that keep a pool together are older than the agent use case.** [Resilience patterns from worms](/technology/worm-resilience-patterns/) — signed updates, a rendezvous that can be recomputed, a centre-less overlay, a name that can move, a directory that verifies who belongs — were measured in historical peer networks. They translate to volunteer pools, rented VMs and owned devices; they do not depend on taking a machine without the owner's say.
 
 **A body it owns still has a landlord.** [Home-lab hosting](/technology/home-lab-hosting/) removes the provider: an idle mini PC draws a few watts, and the weights sit on hardware its person owns. It does not remove the address. The lease, the power and the internet account are one person's, and in August 2024 a German Tor-relay association had a board member's home searched because the association had no premises of its own.[^a5] No published agent holds its own premises, power and uplink.
+
+**A smaller body still borrows its mind.** On a travel router the harness runs on the device and the model runs elsewhere; a phone can hold a small model but sits behind a SIM whose subscription manager can enable, disable or delete its credentials remotely. See [mobile and embedded hosts](/technology/mobile-embedded-hosts/).
 
 [^a5]: Artikel 5 e.V., "Hausdurchsuchung", 20 Aug 2024. <https://artikel5ev.de/2024/08/20/hausdurchsuchung/>
 [^spore]: SporeStack, "Maintenance Mode", 7 Nov 2026. <https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html>
