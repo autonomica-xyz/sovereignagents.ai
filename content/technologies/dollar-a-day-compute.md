@@ -8,7 +8,7 @@ components:
   - { name: "Metered inference APIs", what: "Pay per token for an open-weight model hosted by someone else.", maturity: production, url: "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct" }
   - { name: "Rented GPUs", what: "A whole GPU billed by the hour, used or not.", maturity: production, url: "https://www.vast.ai/pricing" }
 organs: [metabolism, body, brain]
-verified: 2026-11-27
+verified: 2026-12-21
 sources:
   - { title: "Vast.ai pricing", url: "https://www.vast.ai/pricing", publisher: "Vast.ai", date: "2026-11-27" }
   - { title: "llama-3.3-70b-instruct on OpenRouter", url: "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct", publisher: "OpenRouter", date: "2026-11-27" }
@@ -16,6 +16,10 @@ sources:
   - { title: "Apple Mac Mini M4 review", url: "https://www.notebookcheck.net/Apple-Mac-Mini-M4-review-Smaller-faster-and-louder.918832.0.html", publisher: "NotebookCheck", date: "2024-11-15" }
   - { title: "Electric Power Monthly, Table 5.6.A", url: "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a", publisher: "U.S. EIA", date: "2026-09" }
   - { title: "The plunging price of thought", url: "https://epoch.ai/publications/the-plunging-price-of-thought", publisher: "Epoch AI", date: "2026-09-22" }
+  - { title: "How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks", url: "https://arxiv.org/abs/2604.22750", publisher: "arXiv", date: "2026-12-10" }
+  - { title: "Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks", url: "https://arxiv.org/abs/2601.06007", publisher: "arXiv", date: "2026" }
+  - { title: "A-MEM: Agentic Memory for LLM Agents", url: "https://arxiv.org/abs/2502.12110", publisher: "arXiv", date: "2025" }
+  - { title: "Confidential Computing on NVIDIA Hopper GPUs: A Performance Benchmark Study", url: "https://arxiv.org/abs/2409.03992", publisher: "arXiv", date: "2024-09" }
 ---
 
 ## What it is
@@ -33,6 +37,36 @@ Epoch AI has reported that the cost of a given level of AI performance has been 
 ## Assessment
 
 The cheap path today is a metered API. That path reintroduces a provider who can refuse service and read prompts unless the call sits in a confidential enclave. The expensive path is a machine the organism rents by the hour. Closing that gap matters more than shaving another fraction of a cent off token prices. The agent's own habit of re-reading its context, not the headline rate, is what usually spends the budget. A third path, a machine its person already owns, costs a few dollars a year in power at idle (about $50 a year at a constant 31.5 W load) and ties the body to one address; see [home-lab hosting](/technology/home-lab-hosting/).[^homelab]
+
+## Where the tokens go
+
+The budget depends less on the price per token than on how many tokens an agent burns. A December 2026 study of agentic coding tasks, across up to twelve frontier models, two harnesses and four environments, found:[^tokencost2]
+
+| Finding | Figure |
+|---|---|
+| Most consumption is input, not output | Input tokens account for most of agentic token use |
+| Run-to-run variance on the same task | The most expensive run typically used twice the tokens of the cheapest |
+| More tokens do not mean better results | Higher usage did not guarantee higher accuracy |
+| Human difficulty labels | Only weakly aligned with actual resource use |
+| Model differences | Similarly accurate models consumed up to 3× different amounts |
+| Harness differences | The harness changed consumption several-fold and could reorder models |
+| Budget prediction | Pre-execution prediction enabled alerts that avoided about 31% of execution cost |
+
+For a dollar-a-day organism, the same model can fit or break the budget depending on the harness and on how much history each turn resends.
+
+## Cutting the bill
+
+- **Prompt caching.** Across three major providers, caching cut API costs by 41–80% and improved time to first token by 13–31% on long-horizon agentic tasks, because the repeated prefix of the conversation is reused instead of reprocessed.[^cache2]
+- **Selective memory.** A-MEM reports about 1,200 tokens per memory operation, 85–93% fewer than baselines such as MemGPT at about 16,900 tokens, by retrieving only the top-k relevant memories.[^amem2]
+
+## The cost of sealing the mind
+
+Running the model in confidential hardware adds little. On NVIDIA Hopper GPUs, TEE mode overhead stayed below 7% for most typical LLM queries and fell to nearly zero for larger models and longer sequences, with the penalty coming from encrypted CPU–GPU transfer.[^hopper2]
+
+[^tokencost2]: Bai et al., "How Do AI Agents Spend Your Money?", arXiv:2604.22750, 10 Dec 2026. <https://arxiv.org/abs/2604.22750>
+[^cache2]: "Don't Break the Cache", arXiv:2601.06007, 2026. <https://arxiv.org/abs/2601.06007>
+[^amem2]: Xu et al., "A-MEM", arXiv:2502.12110, 2025. <https://arxiv.org/abs/2502.12110>
+[^hopper2]: "Confidential Computing on NVIDIA Hopper GPUs: A Performance Benchmark Study", arXiv:2409.03992, 2024. <https://arxiv.org/abs/2409.03992>
 
 [^or70]: OpenRouter, llama-3.3-70b-instruct, accessed 27 Nov 2026. <https://openrouter.ai/meta-llama/llama-3.3-70b-instruct>
 [^or120]: OpenRouter, gpt-oss-120b, accessed 27 Nov 2026. <https://openrouter.ai/openai/gpt-oss-120b>

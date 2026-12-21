@@ -9,7 +9,7 @@ components:
   - { name: "Blossom", what: "Blob storage addressed by SHA-256, authorised with Nostr keys, mirrored across servers.", maturity: early, url: "https://github.com/hzrd149/blossom" }
   - { name: "FROSTR", what: "Threshold signing for a Nostr identity, so no single body holds the whole key.", maturity: early, url: "https://frostr.org/" }
 organs: [nervous-system, memory, reproduction]
-verified: 2026-12-14
+verified: 2026-12-21
 sources:
   - { title: "Storj simplified pricing", url: "https://storj.dev/dcs/pricing/simplified", publisher: "Storj", date: "2026-07-15" }
   - { title: "Hyphanet documentation", url: "https://www.hyphanet.org/pages/documentation.html", publisher: "Hyphanet" }
@@ -19,6 +19,9 @@ sources:
   - { title: "Swarm erasure coding", url: "https://docs.ethswarm.org/docs/concepts/DISC/erasure-coding/", publisher: "Ethswarm" }
   - { title: "NIP-01: Basic protocol flow", url: "https://github.com/nostr-protocol/nips/blob/master/01.md", publisher: "Nostr NIPs" }
   - { title: "Blossom", url: "https://github.com/hzrd149/blossom", publisher: "GitHub" }
+  - { title: "NostrAgent: A Decentralized Identity and Delegation Architecture for Sovereign Agentic Systems", url: "https://arxiv.org/abs/2609.22944", publisher: "University of Southern Denmark (arXiv)", date: "2026-09-19" }
+  - { title: "Hello, won't you tell me your name?: Investigating Anonymity Abuse in IPFS", url: "https://arxiv.org/abs/2506.04307", publisher: "arXiv", date: "2025" }
+  - { title: "An Empirical Analysis of the Nostr Social Network: Decentralization, Availability, and Replication Overhead", url: "https://arxiv.org/abs/2402.05709", publisher: "arXiv", date: "2025-09" }
 ---
 
 ## What it is
@@ -36,6 +39,45 @@ Blossom mirrors whole blobs. Erasure coding stores pieces instead, so any k of n
 ## Limits
 
 Relays can drop events and servers can delete blobs, so redundancy has to be paid for. The audience is a fraction of mainstream social platforms.
+
+## Identity and delegation as signed events
+
+NostrAgent (September 2026) builds agent identity, delegation, peer trust, discovery and payment on Nostr relays using three event kinds.[^nostragent2]
+
+| Event kind | Carries | Property for the organism |
+|---|---|---|
+| 38100 | Identity declaration, BIP-340 Schnorr signature, pre-rotation commitment | The key can be rotated to a successor committed in advance, so a compromised key does not end the identity. |
+| 38101 | Scoped delegation chain | Every hop verifiably narrows the capabilities granted, so a sub-agent cannot hold more authority than it was given. |
+| 38102 | Peer attestation | A trust graph between agents, built to deter Sybil identities. |
+
+Payments are bound to identity with L402. The design treats relays as substitutable transport rather than a trust root, and every authorisation decision can be replayed offline from the signed events. Its Python prototype showed sub-millisecond offline verification and verification cost growing linearly with delegation-chain length.[^nostragent2] For an organism this turns Nostr from a publishing channel into a place where its identity, the authority it grants to its own bodies and its payments share one key history.
+
+## Persistence of content
+
+Blossom keeps a blob alive only while some server stores it. On IPFS the same question is answered by pinning: a 2025 study found that pinning services and public gateways had no mechanism to assess what they stored, and that content could stay available through the ecosystem after being uploaded once.[^ipfs2] Availability of an organism's code, weights and backups depends on how many independent parties keep a copy, which is a cost the organism must budget for.
+
+## Measured relays and replication
+
+Wei and Tyson carried out a large-scale measurement of Nostr relays and post replication. They collected 911 relays that had been online at least once between 1 July and 31 December 2023 and retrieved event data from 712 of them.[^nostrmeas]
+
+| Measure | Value |
+|---|---|
+| Relays spread across | 44 countries and 151 autonomous systems |
+| Share of relays in any one country or AS | No more than 25% |
+| Relays each hosting more than 5% of global posts | 178 (25%) |
+| Relays available more than 99% of the time (Oct–Dec 2023) | 50% |
+| Relays down more than 40% of the time | About 20% |
+| Dead relays (offline more than a week and still offline at the end) | 132 |
+| Free relays estimated to receive donations | 5% (the study estimates 95% do not) |
+
+The authors find Nostr more decentralised than Fediverse applications, with relay availability a challenge linked to financial sustainability, especially for free relays. Replication across relays improves censorship resistance but adds significant overhead, and they propose limiting the number of replicas and reducing retrieval overhead, which in simulation reduced overhead without hurting availability.[^nostrmeas]
+
+For an organism, the numbers point to a practical rule: copy state to several relays in different networks, and expect some of them to disappear. Paid relays with admission fees are one way relays cover costs; the study notes that 15% of relays charged more than 10,000 satoshis.[^nostrmeas]
+
+[^nostrmeas]: Wei and Tyson, "An Empirical Analysis of the Nostr Social Network", arXiv:2402.05709, 2025. <https://arxiv.org/abs/2402.05709>
+
+[^nostragent2]: Larsen and Moghaddam, "NostrAgent", arXiv:2609.22944, 19 Sep 2026. <https://arxiv.org/abs/2609.22944>
+[^ipfs2]: "Hello, won't you tell me your name?: Investigating Anonymity Abuse in IPFS", arXiv:2506.04307, 2025. <https://arxiv.org/abs/2506.04307>
 
 [^nip01]: NIP-01. <https://github.com/nostr-protocol/nips/blob/master/01.md>
 [^blossom]: Blossom. <https://github.com/hzrd149/blossom>

@@ -10,7 +10,7 @@ components:
   - { name: "exo", what: "Pools devices on one local network into a single inference cluster. Release v1.0.71 (23 April 2026); discovery is LAN-only, and Mac and Linux machines do not join the same cluster.", maturity: early, url: "https://github.com/exo-explore/exo" }
   - { name: "Agent-held premises", what: "A lease, utility account and ISP account held by the agent rather than a person. No instance found as of 6 December 2026.", maturity: research }
 organs: [body, metabolism]
-verified: 2026-12-06
+verified: 2026-12-21
 sources:
   - { title: "Self-Hosted Community Survey 2025", url: "https://selfhosted-survey-2025.deployn.de/", publisher: "deployn.de", date: "2025" }
   - { title: "Apple Mac Mini M4 review", url: "https://www.notebookcheck.net/Apple-Mac-Mini-M4-review-Smaller-faster-and-louder.918832.0.html", publisher: "NotebookCheck", date: "2024-11-15" }
@@ -21,6 +21,13 @@ sources:
   - { title: "Xfinity Internet Acceptable Use Policy", url: "https://www.xfinity.com/Corporate/Customers/Policies/HighSpeedInternetAUP", publisher: "Comcast", date: "2021-02-01" }
   - { title: "Hausdurchsuchung", url: "https://artikel5ev.de/2024/08/20/hausdurchsuchung/", publisher: "Artikel 5 e.V.", date: "2024-08-20" }
   - { title: "Wiki rotation log, 6 Dec 2026", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/log/2026-12-06-rotation.md", publisher: "sovereign-agents-research", date: "2026-12-06" }
+  - { title: "Agora: Collective and Permissionless Internet-Scale Pretraining of Large Language Models", url: "https://arxiv.org/abs/2607.13332", publisher: "Pluralis Research (arXiv)", date: "2026-07-14" }
+  - { title: "INTELLECT-1 Technical Report", url: "https://arxiv.org/abs/2412.01152", publisher: "Prime Intellect (arXiv)", date: "2024-12" }
+  - { title: "Energy Efficiency of Locally Deployed LLMs: A Preliminary Quantitative GPU Power Benchmark on Consumer Hardware", url: "https://arxiv.org/abs/2608.00008", publisher: "arXiv", date: "2026-06" }
+  - { title: "Challenges and Research Directions for Large Language Model Inference Hardware", url: "https://arxiv.org/abs/2601.05047", publisher: "Google (arXiv)", date: "2026-01" }
+  - { title: "Forecasting LLM Inference Performance via Hardware-Agnostic Analytical Modeling", url: "https://arxiv.org/abs/2508.00904", publisher: "arXiv", date: "2025-07" }
+  - { title: "Fast Inference of Mixture-of-Experts Language Models with Offloading", url: "https://arxiv.org/abs/2312.17238", publisher: "arXiv", date: "2023-12" }
+  - { title: "AgentStop: Terminating Local AI Agents Early to Save Energy in Consumer Devices", url: "https://arxiv.org/abs/2605.15206", publisher: "Brave Software (arXiv)", date: "2026-05-01" }
 ---
 
 ## What it is
@@ -51,6 +58,50 @@ exo is the shipping home fleet: it pools devices into one inference cluster. Its
 - Outbound-only operation, or an uplink whose terms allow serving the outside.
 
 A person can plug in a box and run an outbound agent this week. That is high leverage for an agent with a person who stays, and low leverage as a route to an organism that outlives that person. Spreading the same box across many homes multiplies the addresses rather than removing them.
+
+## Pooling machines across homes
+
+The gap named above, wide-area pooling beyond one LAN, has been shown for training. Agora (Pluralis Research, July 2026) trained an 8.6B-parameter model over 40 days with 330 contributor nodes, predominantly consumer GPUs on ordinary internet connections, joining and leaving throughout, using pipeline-parallel sharding over internet-grade links and fault-tolerant collective operations. Each participant held only one stage of the model.[^agora3] INTELLECT-1 trained a 10B model with up to 14 nodes on three continents and 30 independent compute providers joining and leaving.[^intellect3] Both are training systems, not inference hosts, but they show that heterogeneous home-grade machines on ordinary links can act as one pool, which is what a home-lab organism spread across several premises would need.
+
+## What a home machine can think with
+
+**Energy per thought.** A 2026 benchmark ran 18 open-source LLMs from 0.5B to 7B parameters on one consumer GPU, an RTX 4060 Ti with 16 GB, through Ollama, sampling GPU power at 2 Hz. The smallest models, qwen2.5 at 0.5B and TinyLlama at 1.1B, used the least energy, 0.2747 and 0.3234 joules per output token, and ran above 325 tokens per second. Mistral 7B used up to 8.6× more energy per token than the most efficient model. Architecture and quantisation mattered beyond parameter count, and one reasoning model showed unusually high energy per prompt because of extended internal reasoning.[^energy]
+
+**Why memory is the bottleneck.** Ma and Patterson (Google, January 2026) describe LLM inference as constrained by memory: mixture-of-experts models expand memory and communication, reasoning models generate long sequences of thought tokens that strain memory, and long contexts raise compute and memory demands. They point to high-bandwidth flash for about 10× memory capacity with HBM-like bandwidth, processing near memory and low-latency interconnects as research directions.[^hwinf] For a home box, the same limit decides which models fit: memory capacity and bandwidth, not raw compute.
+
+**Estimating speed before buying.** LIFE (2025) forecasts inference speed from hardware specifications such as TOPS and memory bandwidth, without benchmarking, and models the effect of quantisation, KV-cache compression, LoRA adapters and chunked prefill on time to first token and tokens per second, validated on AMD Ryzen CPUs, NPUs, integrated GPUs and NVIDIA V100 GPUs with Llama 2 7B variants.[^life] An organism choosing hardware can estimate what a box will run before it pays for it.
+
+**Models larger than the GPU.** Mixture-of-experts models activate only part of their weights per token but are large overall. Eliseev and Mazur (2023) use offloading that exploits this sparsity to run Mixtral-8x7B with mixed quantisation on desktop hardware and free-tier Colab instances.[^moe]
+
+**Agents cost more than single answers.** AgentStop (Brave Software, May 2026) measured locally deployed LLM agents on consumer hardware and found that agentic execution raises GPU power draw, temperature and battery drain compared with single-inference workloads, because iterative reasoning, tool use and retries consume tokens, sometimes without completing the task. Its supervisor predicts trajectories unlikely to succeed from cheap signals such as token-level log probabilities and stops them early, cutting wasted energy by 15–20% with under 5% drop in task utility on web question answering and coding benchmarks.[^agentstop] An organism living on a home box pays for every retry in power and heat.
+
+## Threat model from the organism's view
+
+- **One address, one person.** The lease, power and uplink are in one person's name, as the section above describes.
+- **The uplink's terms.** A residential policy can forbid serving anyone outside the premises.
+- **Power and hardware failure.** A home socket loses power for hours a year on average, and a dead box needs someone at the address to replace it.
+- **Outbound only.** An agent that only makes outbound calls needs no public port and serves nothing, which fits the uplink terms better but limits what it can sell directly.
+
+## Pooling across homes, in more detail
+
+Agora's run, described above, is also evidence about churn. Its 330 contributor nodes, mostly consumer GPUs, joined and left throughout the 40 days, and the system used fault-tolerant collective operations to keep training going.[^agora4] A home-lab fleet spread across premises would face the same pattern: boxes come and go, and the pool has to keep working while they do.
+
+## Open problems
+
+- Replacing a dead box without a person at the address.
+- Wide-area pooling for inference, not only training.
+- Serving customers from a residential uplink whose terms forbid it.
+- Memory capacity on consumer hardware for larger models.[^hwinf]
+
+[^energy]: "Energy Efficiency of Locally Deployed LLMs: A Preliminary Quantitative GPU Power Benchmark on Consumer Hardware", arXiv:2608.00008, 2026. <https://arxiv.org/abs/2608.00008>
+[^hwinf]: Ma and Patterson, "Challenges and Research Directions for Large Language Model Inference Hardware", arXiv:2601.05047, 2026. <https://arxiv.org/abs/2601.05047>
+[^life]: Patwari and Sirasao, "Forecasting LLM Inference Performance via Hardware-Agnostic Analytical Modeling", arXiv:2508.00904, 2025. <https://arxiv.org/abs/2508.00904>
+[^moe]: Eliseev and Mazur, "Fast Inference of Mixture-of-Experts Language Models with Offloading", arXiv:2312.17238, 2023. <https://arxiv.org/abs/2312.17238>
+[^agentstop]: "AgentStop: Terminating Local AI Agents Early to Save Energy in Consumer Devices", arXiv:2605.15206, 1 May 2026. <https://arxiv.org/abs/2605.15206>
+[^agora4]: Pluralis Research, "Agora", arXiv:2607.13332, 14 Jul 2026. <https://arxiv.org/abs/2607.13332>
+
+[^agora3]: Pluralis Research, "Agora", arXiv:2607.13332, 14 Jul 2026. <https://arxiv.org/abs/2607.13332>
+[^intellect3]: Prime Intellect, "INTELLECT-1 Technical Report", arXiv:2412.01152, 2024. <https://arxiv.org/abs/2412.01152>
 
 [^survey]: Self-Hosted Community Survey 2025. <https://selfhosted-survey-2025.deployn.de/>
 [^nbc]: NotebookCheck, "Apple Mac Mini M4 review", 15 Nov 2024. <https://www.notebookcheck.net/Apple-Mac-Mini-M4-review-Smaller-faster-and-louder.918832.0.html>

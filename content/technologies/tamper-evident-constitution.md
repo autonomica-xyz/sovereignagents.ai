@@ -10,7 +10,7 @@ components:
   - { name: "Parent-checked constitution file", what: "Conway Automaton hashes the file it gives each child and stores the hash in the parent's own database.", maturity: experimental, url: "https://github.com/Conway-Research/automaton/blob/main/src/replication/constitution.ts" }
   - { name: "Action-receipt kernel", what: "PunkGo, a Merkle commit log for agent actions with a human-approval hold. It records claims; it does not hold a constitution.", maturity: research, url: "https://arxiv.org/abs/2602.20214" }
 organs: [memory, reproduction, immune-system]
-verified: 2026-12-07
+verified: 2026-12-21
 sources:
   - { title: "Rekor log API", url: "https://rekor.sigstore.dev/api/v1/log", publisher: "Sigstore", date: "2026-12-07" }
   - { title: "Claude's new constitution", url: "https://www.anthropic.com/news/claude-new-constitution", publisher: "Anthropic", date: "2026-01-22" }
@@ -22,6 +22,10 @@ sources:
   - { title: "Right to History (arXiv:2602.20214)", url: "https://arxiv.org/abs/2602.20214", publisher: "arXiv", date: "2026-02-23" }
   - { title: "punkgo-kernel", url: "https://github.com/PunkGo/punkgo-kernel", publisher: "GitHub", date: "2026-07-02" }
   - { title: "Wiki rotation log, 7 Dec 2026", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/log/2026-12-07-rotation.md", publisher: "sovereign-agents-research", date: "2026-12-07" }
+  - { title: "LogAct: Enabling Agentic Reliability via Shared Logs", url: "https://arxiv.org/abs/2604.07988", publisher: "arXiv", date: "2026" }
+  - { title: "Sovereign Agents: Towards Infrastructural Sovereignty and Diffused Accountability in Decentralized AI", url: "https://arxiv.org/abs/2602.14951", publisher: "arXiv", date: "2026-02-16" }
+  - { title: "Software Distribution Transparency and Auditability", url: "https://arxiv.org/abs/1711.07278", publisher: "arXiv", date: "2017-11" }
+  - { title: "Better Prefix Authentication", url: "https://arxiv.org/abs/2308.15058", publisher: "arXiv", date: "2023-08" }
 ---
 
 ## What it is
@@ -46,6 +50,47 @@ An organism's constitution is the inherited part of its mind: the core rules eve
 4. The running agent loads the text and refuses to act on a mismatch.
 
 No published agent did all four as of 7 December 2026. An emergency patch to the checker is the same bypass as an unsigned upgrade, so the checker's own code needs the same pinning.
+
+## Pinning the history as well as the text
+
+A constitution fixes what an organism starts from; its history records what it has done since. The Right to History paper (February 2026) builds a commit kernel, PunkGo, on an RFC 6962 Merkle log, reporting about 400 actions per second, sub-1.3 ms median latency and 448-byte inclusion proofs at 10,000 entries on a desktop machine.[^punkgo2] A log of this kind lets any body or child check that the record it inherited is the one that was written, in the same way a pinned hash lets it check the constitution.
+
+LogAct (2026) uses a shared log for reliability rather than proof: agents write intentions and actions to one log, so that recovery and checking work from a single ordered record.[^logact2] For a multi-body organism, the shared log is where a constitution check and a state check can meet.
+
+Rong and Hu (February 2026) list code immutability, whether deployed logic can be changed after deployment, and path dependency, how far past choices constrain later changes, among the properties that add infrastructural hardness.[^sovereignagents5] A pinned constitution is the organism's own version of the first; a pinned history is its version of the second.
+
+## How a log proves its history
+
+A transparency log is useful to an organism only if the log cannot quietly show different histories to different readers. Two properties matter. Inclusion proves that an entry is in the log. Consistency, or prefix authentication, proves that one version of the log is a prefix of a later one, so that nothing already logged was changed or removed. Meyer (2023) presents new linking schemes for prefix authentication and secure relative timestamping, designed as more efficient alternatives to certificate transparency logs, and reports that they outperform threaded authentication trees, hypercore and certificate transparency logs, the most efficient prefix authentication schemes to date.[^prefix] For an organism checking its constitution and history across bodies, small consistency proofs lower the cost of checking often.
+
+## Logs for the code an organism runs
+
+Hof and Carle (2017) proposed submitting software package metadata and source code to an untrusted append-only Merkle tree log that third parties can efficiently check, implemented for the APT package manager. Signature-based package managers can be exposed to targeted backdoors, where a correctly signed manipulated version is offered selectively to one victim. They describe a "hidden version" attack against existing software transparency systems and a defence, and address equivocation by the log server with tree root cross logging, in which the log's Merkle tree root is submitted to a separately operated log.[^swdtrans]
+
+| What is pinned | What a check shows | What it cannot stop alone |
+|---|---|---|
+| Constitution hash | The text is the inherited one | A host that never loads the text |
+| History log | The record is a prefix of the one inherited | New entries written by whoever holds the append key |
+| Code or update log | The binary corresponds to published source | A checker that was itself replaced |
+
+## Threat model from the organism's view
+
+- **Selective versions.** A manipulated version shown only to one body.[^swdtrans]
+- **Equivocation.** A log that presents different histories to different bodies, countered by cross logging to an independently operated log.[^swdtrans]
+- **The append key.** Whoever can add entries can add a newer constitution; the organism pins the genesis hash instead of trusting the latest entry.
+- **The checker.** A replaced checker can accept a rewritten text.
+
+## Open problems
+
+- **Binding, not only recording.** Logs make rewrites visible; binding the running agent to the pinned text still needs the key-release and load-time checks listed above.
+- **Independent witnesses.** Cross logging needs a second log operated separately.[^swdtrans]
+
+[^prefix]: Meyer, "Better Prefix Authentication", arXiv:2308.15058, 2023. <https://arxiv.org/abs/2308.15058>
+[^swdtrans]: Hof and Carle, "Software Distribution Transparency and Auditability", arXiv:1711.07278, 2017. <https://arxiv.org/abs/1711.07278>
+
+[^punkgo2]: "Right to History: A Sovereignty Kernel for Verifiable AI Agent Execution", arXiv:2602.20214, 23 Feb 2026. <https://arxiv.org/abs/2602.20214>
+[^logact2]: "LogAct: Enabling Agentic Reliability via Shared Logs", arXiv:2604.07988, 2026. <https://arxiv.org/abs/2604.07988>
+[^sovereignagents5]: Rong and Hu, "Sovereign Agents: Towards Infrastructural Sovereignty and Diffused Accountability in Decentralized AI", arXiv:2602.14951, 16 Feb 2026. <https://arxiv.org/abs/2602.14951>
 
 [^rekor]: Sigstore, Rekor log API, read 7 Dec 2026. <https://rekor.sigstore.dev/api/v1/log>
 [^anthropic]: Anthropic, "Claude's new constitution", 22 Jan 2026, and the constitution page, read 7 Dec 2026. <https://www.anthropic.com/news/claude-new-constitution> <https://www.anthropic.com/constitution>

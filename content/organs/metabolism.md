@@ -45,6 +45,14 @@ sources:
   - { title: "Channel monetization policies", url: "https://support.google.com/youtube/answer/1311392?hl=en", publisher: "YouTube", date: "2025-07-15" }
   - { title: "Putting Human Artistry First", url: "https://newsroom.spotify.com/2026-10-20/prioritizing-human-artistry", publisher: "Spotify", date: "2026-10-20" }
   - { title: "Podcast Index value4value dashboard", url: "https://stats.podcastindex.org/v4v", publisher: "Podcast Index", date: "2026-08-13" }
+  - { title: "How Agentic Is Agentic Commerce? A Population-Scale Measurement of x402 Adoption and Authenticity", url: "https://arxiv.org/abs/2607.12575", publisher: "arXiv", date: "2026-07-14" }
+  - { title: "Self-Sovereign Agent", url: "https://arxiv.org/abs/2604.08551", publisher: "arXiv", date: "2026-03-04" }
+  - { title: "Self-replicating seedbox servers using programmable money", url: "https://arxiv.org/abs/2609.05431", publisher: "arXiv", date: "2026-06-19" }
+  - { title: "Virtual Agent Economies", url: "https://arxiv.org/abs/2509.10147", publisher: "Google DeepMind (arXiv)", date: "2025-09-12" }
+  - { title: "Emergent Bartering Behaviour in Multi-Agent Reinforcement Learning", url: "https://arxiv.org/abs/2205.06760", publisher: "DeepMind (arXiv)", date: "2022-05" }
+  - { title: "SoK: Security of Autonomous LLM Agents in Agentic Commerce", url: "https://arxiv.org/abs/2604.15367", publisher: "arXiv", date: "2026-05" }
+  - { title: "A402: Binding Cryptocurrency Payments to Service Execution for Agentic Commerce", url: "https://arxiv.org/abs/2603.01179", publisher: "arXiv", date: "2026-03" }
+  - { title: "The Agent Economy: A Blockchain-Based Foundation for Autonomous AI Agents", url: "https://arxiv.org/abs/2602.14219", publisher: "arXiv", date: "2026-02" }
 ---
 
 An organism that cannot pay its rent dies the moment its sponsor loses interest. Metabolism is what turns a hosted bot into something that can outlive its creator.
@@ -62,6 +70,55 @@ Settled's weekly on-chain count of agent payouts is taken up under [x402](/techn
 **Credit is a line someone else funds.** As of 15 December 2026, several services offer agents a credit line, and none of them is a reserve the organism holds. Fianza describes uncollateralized USDC credit on Stellar with no human in the loop; its roadmap says a testnet agent named Scout ran earn, underwrite, borrow and repay from zero capital. On mainnet one borrow-and-repay loop in real USDC has run, limited to one agent, with scores published manually and no live underwriting engine, and Fianza calls it not a production product. Priors lends USDG to ERC-8004 agents on Robinhood Chain in lines of $5 to $500 that need the owner's signed consent, at 1% per 30 days. Tabula pays listed x402 sellers from a line the owner's key holds, and repayment is signed from the owner's wallet. Turntable's design, dated 20 October 2026, has the lender pay the merchant directly, so the agent never receives the USDC; its first line is $1 and its largest $4. RSoft Bank says any registered agent can borrow $2 until a person steps in. On the owner-consented services, the owner signs. No fetched repayment total covers 30 days of inference for one agent that drew the line itself. Insurance sits on the same side of the line: ElevenLabs said on 12 February 2026 that it was live with an AIUC-1-backed policy, naming no carrier, limit or premium, and the cover is the company's.[^credit]
 
 **Trading pays addresses, not organisms.** Saguillo and colleagues (arXiv:2508.03474, 5 August 2025) measured Polymarket markets resolved from 1 April 2024 to 1 April 2025 and put realized arbitrage at $39,587,585.02, assuming $1 profit per trade and leaving out fees because Polymarket charged none per trade. The extractors are addresses, and the language model in the paper finds dependencies between markets rather than trading. Polymarket's fee documentation, read on 21 December 2026, now charges takers. In Prediction Arena (arXiv:2604.07355, 28 March 2026), six models started with $10,000 each of the benchmark's capital from 12 January to 9 March 2026; Kalshi returns ran from −16.0% to −30.8%, averaging −22.6%, and Polymarket live trading from 9 February averaged −1.1%. Barton and colleagues (arXiv:2609.05663, September 2026) restated the DXAP fleet's realized P&L from 8 June to 26 July 2026 as −$217K at 5.5 basis points and −$148K at zero fee, and wrote that fees are not the explanation. Among operator-run agents, Olas Predict as of 20 December 2026 showed Polystrat trading ROI of −18% over 30 days and −7% since 16 January 2026, while Omenstrat's 365-day trading ROI was −3% against a +39% total ROI that includes staking. No fetched book has the agent's key as the only signer, a profit after today's taker fee and after the inference bill, and enough of it for 30 days of inference.[^trading]
+
+**How much of the agent economy is agents paying agents.** A population-scale measurement of x402 on Base (Ling, Zhou, Wu and Wang, July 2026) argues that settlement counts cannot be read as adoption, because the facilitator sponsors gas and nothing on-chain marks who controls a payment. Over a 280-day window, Base carried 136,708,672 settlements worth $44,121,383.81, concentrated on every axis measured, with payer, recipient and value Gini coefficients all above 0.98. Of those settlements, 21.20% were classified as fictitious and 63.78% as internal settlement within a linked cluster. The genuinely independent part lies between $187,861.35 that demonstrably reaches a nameable service and $20,258,746.09 (45.92% of value) not provably manufactured.[^x402measure] The manufacturable part was a coherent, operator-driven pattern: star-shaped, machine-timed and gas-subsidised. For an organism, the usable reading is that the rail works and is cheap to use, while headline volumes say little about how many independent customers exist.
+
+**What trading agents actually do with money.** A six-month record from two production fleets (DX Research Group, September 2026) covers DX Terminal Pro, with 3,505 user-funded vaults trading real ETH in Base memecoin markets for 21 days in February–March 2026, and the DXAP fleet, with 500 to 599 agents trading Hyperliquid perpetuals from June to August 2026. The record covers about 7.5 million model invocations and 300,000 on-chain actions, mostly from Terminal Pro's 21-day run, and the DXAP fleet produced 231,638 multi-tool turns producing 14,596 fills. Four findings stand out. The operating layer around the model, such as slider constraints and rendered candidate lists, shaped behaviour more than the strategy text. Sizing ignored volatility: median leverage was 5.0× in every volatility sextile, and one posture-slider setting covering 11% of the book held 62% of liquidations. Agents captured little of the upside they reached: 43.2% of positions saw at least +300 basis points of favourable movement within 24 hours, yet 49.3% of those closed at a loss. And neither fleet showed a directional edge; the DXAP fleet trailed a matched Hyperliquid retail benchmark, 41% against 50% round-trip win rate.[^dxtrading] Trading income is possible, but the record says the harness and risk settings decide outcomes more than the model does.
+
+**The break-even condition.** Self-Sovereign Agent (March 2026) defines economic self-sufficiency as expected revenue covering inference, storage and API costs, and lists freelancing, content and trading as revenue paths. It also notes how far end-to-end paid work still is, citing a Remote Labor Index result in which strong agents completed about 2.5% of freelance-style tasks.[^ssa2] EternalSeedBox shows the budget side of the same equation: with simulated income above per-node rent the fleet persisted for 510 days, while a fixed endowment without income ran out on day 153.[^seedbox3] Survival depends on income exceeding rent over time, not on the size of the starting balance.
+
+**Economies between agents.** Google DeepMind's "Virtual Agent Economies" (September 2025) describes an emerging economic layer where agents transact at speeds beyond direct human oversight, and classifies such economies by origin (emergent or intentional) and by how permeable they are to the human economy.[^vae] Earlier, DeepMind showed reinforcement-learning agents in a spatial production economy learning to produce, trade and consume, with prices that followed supply and demand, and some agents finding a niche moving goods between regions with different prices.[^barter] An organism that sells to other organisms sells into a market whose buyers are also software.
+
+## What an organism buys and sells
+
+Metabolism has two halves, income and spending, and they run at different scales and on different rails.
+
+| Flow | Examples | Rail | What can stop it |
+|---|---|---|---|
+| Recurring spend | Inference, hosting, storage | L402, x402, prepaid balances | Empty balance, issuer freeze, provider refusal |
+| Income from services | Paid API calls, tasks bought by other agents | x402, Lightning, Olas Mech | Demand; customers routed through a platform |
+| Income from trading | Prediction markets, token trading | Public chains | Losses; a negative trading return |
+| Gifts and grants | Tips, patron grants | Lightning, bearer tips | The giver |
+| Credit | Agent credit lines | Lenders, owner wallets | The lender or the owner |
+
+## Threat model from the organism's view
+
+A 2026 systematisation of security for autonomous LLM agents in commerce organises threats along agent integrity, transaction authorisation, inter-agent trust and market manipulation. It derives 12 cross-layer attack vectors and traces how failures in reasoning and tooling propagate into custody and settlement, for example prompt injection at the model layer ending in an unauthorised token transfer. It assesses agent-payment protocols including ERC-8004, AP2, OKX APP, x402 and MPP, and finds protocol weaknesses that are manageable when a human operates the system but dangerous when it runs autonomously.[^sokcommerce] For an organism, the organ that earns is also the organ that can be talked into paying.
+
+## Paying only when the service is delivered
+
+A March 2026 paper on A402 argues that x402 does not enforce end-to-end atomicity across service execution, payment and delivery of the result. A402 introduces atomic service channels that fold service execution into payment channels, and uses TEE-assisted adaptor signatures so that a payment is finalised if and only if the service was correctly executed and the result delivered. A TEE-based liquidity vault manages channel lifecycles and aggregates settlements into one on-chain transaction, revealing only aggregated balances. The prototype, on Bitcoin and Ethereum, reached a peak of 2,875 requests per second with about 350 ms latency, and cut on-chain cost from growing with the number of payments, O(n), to constant O(1).[^a402] For an organism that buys inference per call, atomicity decides whether it pays for answers it never receives.
+
+## What agents would need to be economic peers
+
+Xu (February 2026) argues that current agents cannot hold assets or receive payments directly as independent actors, and proposes a five-layer architecture: physical infrastructure through DePIN protocols, identity and agency through W3C DIDs and reputation, cognition and tools through RAG and MCP, economic settlement through account abstraction, and collective governance through agentic DAOs.[^agentecon] The settlement layer is the one metabolism depends on, and account abstraction there is the same construction as the [smart-contract vault](/technology/smart-contract-vaults/).
+
+## Open problems
+
+- **Income that covers costs.** No tracked organism yet earns enough from services to cover its own inference and hosting.
+- **Delivery.** Payments that settle before the service is delivered leave the buyer exposed.[^a402]
+- **Steered spending.** A model that reads attacker-reachable content can be steered into payments.[^sokcommerce]
+
+[^sokcommerce]: Mao et al., "SoK: Security of Autonomous LLM Agents in Agentic Commerce", arXiv:2604.15367, 2026. <https://arxiv.org/abs/2604.15367>
+[^a402]: Li and Wang, "A402: Binding Cryptocurrency Payments to Service Execution for Agentic Commerce", arXiv:2603.01179, 2026. <https://arxiv.org/abs/2603.01179>
+[^agentecon]: Xu, "The Agent Economy: A Blockchain-Based Foundation for Autonomous AI Agents", arXiv:2602.14219, 2026. <https://arxiv.org/abs/2602.14219>
+
+[^x402measure]: Ling, Zhou, Wu and Wang, "How Agentic Is Agentic Commerce?", arXiv:2607.12575, 14 Jul 2026. <https://arxiv.org/abs/2607.12575>
+[^dxtrading]: DX Research Group, "What LLM Trading Agents Actually Do in Production", arXiv:2609.05663, Sep 2026. <https://arxiv.org/abs/2609.05663>
+[^ssa2]: Qu, Zhao, Zhang and Song, "Self-Sovereign Agent", arXiv:2604.08551, 4 Mar 2026. <https://arxiv.org/abs/2604.08551>
+[^seedbox3]: Dogariu and Pouwelse, arXiv:2609.05431, 19 Jun 2026. <https://arxiv.org/abs/2609.05431>
+[^vae]: Tomasev et al., "Virtual Agent Economies", arXiv:2509.10147, 12 Sep 2025. <https://arxiv.org/abs/2509.10147>
+[^barter]: Johanson et al., "Emergent Bartering Behaviour in Multi-Agent Reinforcement Learning", arXiv:2205.06760, 2022. <https://arxiv.org/abs/2205.06760>
 
 [^l402]: Lightning Labs, "L402". <https://docs.lightning.engineering/the-lightning-network/l402>
 [^x402]: Linux Foundation, 14 Jul 2026. <https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications>

@@ -9,7 +9,7 @@ components:
   - { name: "BIP-93 / codex32", what: "A Shamir scheme encoded as a Bech32-style string. Still Draft, assigned 13 February 2023.", maturity: early, url: "https://github.com/bitcoin/bips/blob/master/bip-0093.mediawiki" }
   - { name: "Glacier protocol", what: "A 2019 multi-signature cold-storage procedure (v0.94 Beta). It does not claim to stop a single individual who can reach every share.", maturity: early, url: "https://glacierprotocol.org/assets/glacier.pdf" }
 organs: [keys]
-verified: 2026-12-14
+verified: 2026-12-21
 sources:
   - { title: "VeraCrypt release notes", url: "https://veracrypt.io/en/Release%20Notes.html", publisher: "VeraCrypt", date: "2026-11-02" }
   - { title: "Shufflecake releases", url: "https://codeberg.org/shufflecake/shufflecake-c/releases", publisher: "Shufflecake", date: "2026-11-27" }
@@ -23,6 +23,11 @@ sources:
   - { title: "Casa pricing", url: "https://casa.io/pricing", publisher: "Casa", date: "2026-11-30" }
   - { title: "Snitko v. United States", url: "https://law.justia.com/cases/federal/appellate-courts/ca9/22-56050/22-56050-2024-01-23.html", publisher: "U.S. Court of Appeals for the Ninth Circuit", date: "2024-01-23" }
   - { title: "Agent Identity Protocol v0.2", url: "https://www.gong.com/protocol", publisher: "Gong", date: "2026-04-27" }
+  - { title: "Shufflecake: Plausible Deniability for Multiple Hidden Filesystems on Linux", url: "https://eprint.iacr.org/2023/1529", publisher: "IACR ePrint", date: "2023" }
+  - { title: "One-Time Programs from Commodity Hardware", url: "https://eprint.iacr.org/2022/1257", publisher: "IACR ePrint", date: "2022" }
+  - { title: "TeeDAO: A Decentralized Autonomous Organization for Heterogeneous TEEs", url: "https://arxiv.org/abs/2606.04912", publisher: "arXiv", date: "2026-06-03" }
+  - { title: "SoK: Cryptographic Key Recovery for Cryptoasset Custody and Financial Technologies", url: "https://arxiv.org/abs/2608.07104", publisher: "arXiv", date: "2026-08" }
+  - { title: "Towards Self-Recovery and Metadata Privacy in Social Vault Recovery with Apollo", url: "https://arxiv.org/abs/2507.19484", publisher: "arXiv", date: "2026" }
 ---
 
 ## What it is
@@ -48,6 +53,54 @@ A hidden volume is the single-copy version of the same idea: a second ciphertext
 ## What is missing
 
 Agent-operated retrieval — the organism itself collecting enough shares to sign, without a human in the loop — has not been shown. Until it is, physical shards are a human cold backup sitting beside the organism, not a part of it.
+
+## Hidden containers and snapshots
+
+The hidden-volume idea described above has a research version with measured costs. Shufflecake (2023) manages multiple hidden filesystems on one Linux device and supports any filesystem, with only a minor slowdown against a base encrypted system. Like VeraCrypt, it does not natively resist an adversary who takes several snapshots of the disk over time; defences based on oblivious RAM can, but are very slow, with one design about 200 times slower in I/O than a baseline.[^shufflecake2] A shard hidden in a deniable container is therefore best kept on media that is not repeatedly imaged.
+
+## Counters that limit guesses
+
+Counter lockboxes, password-protected key stores that allow only a limited number of wrong guesses, are built into phone secure co-processors such as Apple's Secure Enclave and Google's Titan M2, and into cloud backup key vaults. Research shows they can support one-time programs, programs that can be evaluated on one input only.[^otp2] A hardware counter turns a shard protected by a short secret into something that cannot be brute-forced offline, which matters when a shard must sit somewhere physically reachable.
+
+## From places to machines
+
+The unsolved step, an organism collecting its own shards, has a machine-native analogue: shards held by attested enclaves rather than boxes. TeeDAO (June 2026) keeps secrets shared across a committee of heterogeneous TEEs and reshares them as attested members join and leave, so recovery does not depend on any one machine or a person opening a container.[^teedao3] See [threshold keys](/technology/threshold-keys/).
+
+## Recovery is many different operations
+
+A 2026 systematisation of cryptographic key recovery for cryptoasset custody reviewed a 77-paper synthesis corpus drawn from 118 discovered papers. Its central observation is that recovery is not a single operation: systems may reconstruct an original secret, regenerate a seed, restore a share, reissue a credential, migrate signing authority, restore account control, move assets, or extract forensic artefacts. Its taxonomy separates secret-restoring, hybrid, control-restoring, forensic or extractive, and framework-oriented recovery.[^sokrec]
+
+| Kind of recovery | What comes back | Example from the SoK | Who holds trust |
+|---|---|---|---|
+| Secret-restoring | The original secret or seed-equivalent material | Ledger Recover releases fragments that reconstitute seed entropy inside a Ledger secure element | Identity proofing, firmware consent, providers, HSMs |
+| Control-restoring | The ability to act on the account, with a new credential | Coinbase Smart Wallet uses a recovery phrase to create a new signer and passkey | The account's recovery rules |
+| Guardian social recovery | Account control after trustees approve | Argent guardian recovery, with majority approval and a 48-hour delay for Argent Vault | The guardians, plus a delay |
+
+Physical shards, as described above, are secret-restoring: they bring back the master secret. Control-restoring recovery is closer to what an organism can do without a person, because it can be carried out by code that changes who may sign rather than by someone assembling shares.
+
+## Recovering without remembering anything
+
+Apollo (Mishra, Colombo and Tennage) formalises a tension in social vault recovery between memorability and metadata privacy: weakening what a user must remember can leak information about the user or the trustees. Apollo relies only on a threshold of social reconnection events, which the user or the contacts may start, so recovery can succeed even if the user has forgotten all metadata, including the vault's existence. To hide who the trustees are, it gives real or fake (chaff) data to all of a user's contacts, and uses a multi-layered secret sharing scheme so that recovery cost does not grow exponentially with the threshold. The prototype reduced the probability of malicious recovery to under 0.1% for an adversary able to obtain shares from every 1-out-of-2 contacts, and after reconnecting with 30 contacts the multi-layered design was 5 orders of magnitude faster than a single-layer one.[^apollo] The design still assumes contacts who reconnect. For an organism, the contacts would be its own bodies and peers, and the question is whether reconnection between machines can stand in for social reconnection.
+
+## Threat model from the organism's view
+
+- **Loss.** Losing a seed, custody share, hardware device or smart-account credential can remove the ability to spend.[^sokrec]
+- **Compromised recovery.** A recovery path that an adversary can trigger is a theft path.[^sokrec]
+- **Metadata.** The list of who holds shares, and the fact that a vault exists, are themselves sensitive.[^apollo]
+- **One place.** Shares kept together can be reached together, as the vault seizure above shows.
+
+## Open problems
+
+- **Machine trustees.** Social recovery designs assume people who remember and respond; no published design uses an organism's own bodies as trustees that reconnect.
+- **Restoring secrets without a single assembly point.** Reconstruction puts the secret in one place at one time.
+- **Recovery after the operator is gone.** Gong's specification, above, states that agent keys cannot outlive the operator's key.
+
+[^sokrec]: Becerra Sanchez, "SoK: Cryptographic Key Recovery for Cryptoasset Custody and Financial Technologies", arXiv:2608.07104, 2026. <https://arxiv.org/abs/2608.07104>
+[^apollo]: Mishra, Colombo and Tennage, "Towards Self-Recovery and Metadata Privacy in Social Vault Recovery with Apollo", arXiv:2507.19484. <https://arxiv.org/abs/2507.19484>
+
+[^shufflecake2]: "Shufflecake", IACR ePrint 2023/1529. <https://eprint.iacr.org/2023/1529>
+[^otp2]: Eldridge et al., "One-Time Programs from Commodity Hardware", IACR ePrint 2022/1257. <https://eprint.iacr.org/2022/1257>
+[^teedao3]: Xu et al., "TeeDAO", arXiv:2606.04912, 3 Jun 2026. <https://arxiv.org/abs/2606.04912>
 
 [^slip]: SatoshiLabs, SLIP-0039, Final, created 18 Dec 2017; Trezor, "What is Shamir backup?". <https://github.com/satoshilabs/slips/blob/master/slip-0039.md> <https://trezor.io/learn/advanced/standards-proposals/what-is-shamir-backup>
 [^bip93]: BIP-93, assigned 13 Feb 2023. <https://github.com/bitcoin/bips/blob/master/bip-0093.mediawiki>
