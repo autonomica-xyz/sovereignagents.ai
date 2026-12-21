@@ -10,7 +10,7 @@ components:
   - { name: "Phone as a local model host", what: "One iPhone Air (A19) ran a 1.2B model at 77.3 tokens a second and Llama 3.1 8B at 7.6 tokens a second while throttled. One author's phone, not a census.", maturity: experimental, url: "https://ananasdda.github.io/pocket-ai-lab/benchmarks" }
   - { name: "Agent on a vehicle computer", what: "No published agent whose weights and keys live on a vehicle computer was found as of 12 December 2026.", maturity: research }
 organs: [body]
-verified: 2026-12-14
+verified: 2026-12-21
 sources:
   - { title: "hermes-openwrt", url: "https://github.com/TAIPANBOX/hermes-openwrt", publisher: "GitHub", date: "2026-12-05" }
   - { title: "RouterClaw", url: "https://github.com/root643/routerclaw", publisher: "GitHub", date: "2026-07-18" }
@@ -22,6 +22,15 @@ sources:
   - { title: "How eSIM works", url: "https://www.gsma.com/solutions-and-impact/technologies/esim/how-it-works/", publisher: "GSMA" }
   - { title: "Vehicle cybersecurity", url: "https://www.nhtsa.gov/technology-innovation/vehicle-cybersecurity", publisher: "NHTSA" }
   - { title: "Wiki: Mobile and embedded hosts", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/mobile-embedded-hosts.md", publisher: "sovereign-agents-research", date: "2026-12-12" }
+  - { title: "Adaptive AI Agent Placement and Migration in Edge Intelligence Systems", url: "https://arxiv.org/abs/2508.03345", publisher: "arXiv", date: "2025" }
+  - { title: "A Performance Evaluation of a Quantized Large Language Model on Various Smartphones", url: "https://arxiv.org/abs/2312.12472", publisher: "Haltia AI (arXiv)", date: "2023-12-19" }
+  - { title: "MELTing point: Mobile Evaluation of Language Transformers", url: "https://arxiv.org/abs/2403.12844", publisher: "arXiv", date: "2024-03" }
+  - { title: "Mobile Edge Intelligence for Large Language Models: A Contemporary Survey", url: "https://arxiv.org/abs/2407.18921", publisher: "arXiv", date: "2024-07" }
+  - { title: "EdgeShard: Efficient LLM Inference via Collaborative Edge Computing", url: "https://arxiv.org/abs/2405.14371", publisher: "arXiv", date: "2024-05" }
+  - { title: "LinguaLinked: A Distributed Large Language Model Inference System for Mobile Devices", url: "https://arxiv.org/abs/2312.00388", publisher: "arXiv", date: "2023-12" }
+  - { title: "Inference performance evaluation for LLMs on edge devices with a novel benchmarking framework and metric", url: "https://arxiv.org/abs/2508.11269", publisher: "arXiv", date: "2025-08" }
+  - { title: "FlexInfer: Breaking Memory Constraint via Flexible and Efficient Offloading for On-Device LLM Inference", url: "https://arxiv.org/abs/2503.03777", publisher: "arXiv", date: "2025-03" }
+  - { title: "HeteGen: Heterogeneous Parallel Inference for Large Language Models on Resource-Constrained Devices", url: "https://arxiv.org/abs/2403.01164", publisher: "arXiv", date: "2024-03" }
 ---
 
 ## What it is
@@ -57,6 +66,55 @@ No published agent keeps its weights and keys on a vehicle computer. NHTSA lists
 5. A published agent on a vehicle that is not the manufacturer's telematics.
 
 A router is a high-leverage cheap harness and a low-leverage body: it can leave the registered home, which a [home-lab](/technology/home-lab-hosting/) box cannot, but the weights still sit at a provider, in a house or in a pocket.
+
+## Placement and migration at the edge
+
+A 2025 study looks at LLM-based agents deployed on edge servers rather than in cloud datacentres, where resources are limited and heterogeneous and mobile users need agents to follow them. It proposes placing agents with ant-colony optimisation and LLM-based optimisation under resource, latency and cost constraints, and migrating them by transferring only essential state; it was implemented with AgentScope across globally distributed edge servers and reports lower deployment latency and migration cost.[^edgeplace2] For a small body, the useful idea is that an agent can be defined by a small essential state that moves between devices, rather than by the device it started on.
+
+## What limits a model on a small device
+
+**Memory bandwidth.** The MELT study (MobiCom 2024), which benchmarked instruction-tuned LLMs on Android, iOS and NVIDIA Jetson devices while tracing memory and energy, found large variation across devices and confirmed that LLM inference is largely memory-bound. Quantisation cut memory needs sharply and made execution viable, at a non-negligible accuracy cost below 4-bit precision. From energy footprint and thermal behaviour, the authors conclude that continuous execution of LLMs on mobile devices remains elusive.[^melt] A 2025 benchmarking framework proposes memory bandwidth utilisation, the share of a device's memory bandwidth a model actually uses, as a metric for deploying LLMs on edge hardware.[^elib]
+
+**Heat.** On iOS, the operating system reduces resource use according to thermal state, in four levels: nominal, fair, serious and critical. A 2023 study of a quantised model of 2.95 GiB across iPhone generations measured sampling, prompt decoding and inference under different thermal states, and found the thermal state stayed within the fair range in tests with a 90-second delay between prompts.[^iphone] The Pocket AI Lab figures above, where Llama 3.1 8B was marked throttled by 66%, show the same limit on one handset.
+
+**Memory capacity.** When a model does not fit in memory, offloading moves parts of it between storage and memory. FlexInfer uses asynchronous prefetching, balanced memory locking and flexible tensor preservation, and reports up to 12.5× better performance than existing offloading methods under limited resources.[^flexinfer] HeteGen runs LLMs on devices with limited resources by parallelising across heterogeneous processors.[^hetegen]
+
+## Splitting a mind across small devices
+
+Several designs run one model across several edge devices instead of fitting it on one.
+
+| System | Design | Reported result |
+|---|---|---|
+| EdgeShard (2024) | Partitions an LLM into shards across edge devices and cloud servers, with dynamic programming to choose devices and partition points | Up to 50% latency reduction and 2× throughput over baselines on Llama 2 models on a heterogeneous prototype[^edgeshard] |
+| LinguaLinked (2023) | Segments an LLM across trusted mobile devices with linear optimisation, structured data flow between segments, and runtime load balancing | 1.11–1.61× faster single-threaded and 1.73–2.65× multi-threaded than the baseline; load balancing adds 1.29–1.32×[^lingua] |
+| Mobile edge intelligence survey (2024) | Places AI at the edge of mobile networks; in split inference a model is partitioned and compute-heavy parts run on edge servers | Survey of caching, delivery, training and inference at the edge[^mei] |
+
+For an organism, splitting is a way to run a larger mind on a group of cheap devices it holds, such as several phones or boards. The cost is that every device holding a shard must stay reachable, and a shard in the clear on a device is readable by whoever holds that device.
+
+## Threat model from the organism's view
+
+- **The model lives elsewhere.** Both router projects above keep the harness on the device and the model at a provider, so the device is a limb rather than a brain.
+- **Thermal and battery limits.** Continuous inference heats a phone and drains its battery, which caps how much thinking a mobile body can do in a day.[^melt]
+- **The uplink belongs to someone.** A cellular connection is tied to the SIM account holder, as the radio section notes.
+- **Shards spread trust.** A split model keeps each device from holding the whole mind, but exposes activations passed between devices unless the link is protected.
+
+## Open problems
+
+- Running weights on embedded devices rather than remotely.
+- Sustained inference without thermal throttling.[^melt]
+- Restarting after power loss without a person.
+- Accuracy loss from aggressive quantisation.[^melt]
+
+[^melt]: "MELTing point: Mobile Evaluation of Language Transformers", arXiv:2403.12844, 2024. <https://arxiv.org/abs/2403.12844>
+[^elib]: "Inference performance evaluation for LLMs on edge devices with a novel benchmarking framework and metric", arXiv:2508.11269, 2025. <https://arxiv.org/abs/2508.11269>
+[^iphone]: "A Performance Evaluation of a Quantized Large Language Model on Various Smartphones", arXiv:2312.12472, 19 Dec 2023. <https://arxiv.org/abs/2312.12472>
+[^flexinfer]: "FlexInfer: Breaking Memory Constraint via Flexible and Efficient Offloading for On-Device LLM Inference", arXiv:2503.03777, 2025. <https://arxiv.org/abs/2503.03777>
+[^hetegen]: "HeteGen: Heterogeneous Parallel Inference for Large Language Models on Resource-Constrained Devices", arXiv:2403.01164, 2024. <https://arxiv.org/abs/2403.01164>
+[^edgeshard]: "EdgeShard: Efficient LLM Inference via Collaborative Edge Computing", arXiv:2405.14371, 2024. <https://arxiv.org/abs/2405.14371>
+[^lingua]: "LinguaLinked: A Distributed Large Language Model Inference System for Mobile Devices", arXiv:2312.00388, 2023. <https://arxiv.org/abs/2312.00388>
+[^mei]: "Mobile Edge Intelligence for Large Language Models: A Contemporary Survey", arXiv:2407.18921, 2024. <https://arxiv.org/abs/2407.18921>
+
+[^edgeplace2]: "Adaptive AI Agent Placement and Migration in Edge Intelligence Systems", arXiv:2508.03345, 2025. <https://arxiv.org/abs/2508.03345>
 
 [^hermes]: hermes-openwrt README and feed release `hermes-agent` 0.21.5-r28; repository created 8 Sep 2026, last pushed 5 Dec 2026, read 12 Dec 2026. <https://github.com/TAIPANBOX/hermes-openwrt>
 [^claw]: RouterClaw README; repository created 13 Jul 2026, last pushed 18 Jul 2026. <https://github.com/root643/routerclaw>

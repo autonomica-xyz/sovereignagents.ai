@@ -11,7 +11,7 @@ components:
   - { name: "dstack on-chain KMS", what: "Key-release policy for TEE apps held in a smart contract rather than by the cloud operator. Release v0.6.8, published 11 December 2026, adds post-quantum TLS (`X25519MLKEM768`) on the KMS and gateway and a per-app OS image allowlist; v0.6.7 (1 December 2026) measured the app key epoch.", maturity: early, url: "https://github.com/Dstack-TEE/dstack" }
   - { name: "Lit Chipotle", what: "On-chain key orchestration with a TEE root of trust. Keychain 2.4.1 (1 December 2026) requires agents to name the vaults they accept. The hosted Agent Keychain app was retired the same day.", maturity: early, url: "https://github.com/LIT-Protocol/chipotle" }
 organs: [keys, memory, immune-system]
-verified: 2026-12-17
+verified: 2026-12-21
 sources:
   - { title: "Praxis", url: "https://arxiv.org/abs/2611.28552", publisher: "arXiv", date: "2026-11-21" }
   - { title: "Praxis witness-encryption implementation", url: "https://github.com/matthewdgreen/praxis-witness-encryption", publisher: "GitHub", date: "2026-11-24" }
@@ -29,6 +29,14 @@ sources:
   - { title: "drand/tlock", url: "https://github.com/drand/tlock", publisher: "GitHub" }
   - { title: "Programmers solve MIT's 20-year-old cryptographic puzzle", url: "https://www.csail.mit.edu/news/programmers-solve-mits-20-year-old-cryptographic-puzzle", publisher: "MIT CSAIL", date: "2019-04-29" }
   - { title: "Wiki: Timelock and timed-release escrow", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/timelock-escrow.md", publisher: "sovereign-agents-research", date: "2026-12-17" }
+  - { title: "UC Non-Interactive, Proactive, Threshold ECDSA", url: "https://eprint.iacr.org/2020/492", publisher: "IACR ePrint", date: "2020" }
+  - { title: "RSS: Robust Signing Service using Threshold Signatures and TEEs", url: "https://eprint.iacr.org/2026/1670", publisher: "TU Munich (IACR ePrint)", date: "2026" }
+  - { title: "TeeDAO: A Decentralized Autonomous Organization for Heterogeneous TEEs", url: "https://arxiv.org/abs/2606.04912", publisher: "arXiv", date: "2026-06-03" }
+  - { title: "From Review to Authorization: Key-Isolated Threshold Signing for LLM Agents", url: "https://arxiv.org/abs/2609.05901", publisher: "arXiv", date: "2026" }
+  - { title: "One-Time Programs from Commodity Hardware", url: "https://eprint.iacr.org/2022/1257", publisher: "IACR ePrint", date: "2022" }
+  - { title: "Liquefaction: Privately Liquefying Blockchain Assets", url: "https://arxiv.org/abs/2412.02634", publisher: "arXiv", date: "2024-12" }
+  - { title: "DelegaTEE: Brokered Delegation Using Trusted Execution Environments", url: "https://eprint.iacr.org/2018/160", publisher: "IACR ePrint", date: "2018" }
+  - { title: "Cassiopeia: Practical On-Chain Witness Encryption", url: "https://eprint.iacr.org/2023/635", publisher: "IACR ePrint", date: "2023" }
 ---
 
 ## What it is
@@ -58,6 +66,29 @@ A timelock keeps a secret closed until a set time and then opens it, with no har
 ## Releasing a key to a statement
 
 Witness encryption would lock a key to a condition (a payment, a proof, a chain height) with no committee or enclave that chooses to release it. It is research. Praxis (Tse, Vanjani and Vesely, arXiv 2611.28552, 21 November 2026) encrypts to one Groth16 verifier on BN254 and puts one ciphertext at 7.88 GiB at 100-bit security; the paper says encryption takes seconds on a laptop. An independent repository, on a 98-bit profile, wrote a 70.86 GiB ciphertext for a 32-byte message in about 47 minutes and had not finished decrypting it. A separate Bitcoin PIPEs design estimates ciphertexts of about 338 TB from a model, never stored. The setup holder is a new root: a retained trapdoor opens every ciphertext for that verifier key. David Tse told The Block on 9 December 2026 that cryptanalysis, peer review and an open library are still ahead.[^witness]
+
+**Refreshing shares so that old thefts expire.** A threshold key is only as safe as the shares over its whole lifetime: an attacker who steals one share a year can collect t of them over time without ever holding t at once. Canetti et al. (2020) give a threshold ECDSA protocol with 4 signing rounds, down from 8, of which 3 can run before the message is known, and a periodic refresh that replaces every share while the public key stays the same. Shares from before and after a refresh cannot be combined, which gives proactive security against an attacker who corrupts signers adaptively.[^canetti] For an organism whose bodies come and go, refresh is how a share lost with a dead body stops mattering.
+
+**Shares inside enclaves, across vendors.** RSS (2026) runs share generation and signing for GG20 threshold ECDSA, FROST and threshold BLS inside confidential VMs on AMD SEV-SNP and Intel TDX, with up to 40 logical participants spread over four physical hosts or CVMs. In matched comparisons, confidential execution added limited overhead. Key generation was the bottleneck, finishing within seconds for 40 participants, while signing finished in tens of milliseconds; threshold BLS was about twice as slow as FROST. The authors note that their evaluation does not cover attestation-bound provisioning, rollback protection of persistent state, or Byzantine faults.[^rss] The enclave protects the share from the host's operating system; rollback protection is still needed so a host cannot restore an old share state.
+
+**Committees that change without losing the secret.** TeeDAO (June 2026) organises a committee of heterogeneous TEEs in three layers and couples BFT-ordered governance with distributed proactive secret sharing, so that committee changes driven by attestation are reflected in secret recovery and resharing. It targets an adaptive mobile adversary that compromises different nodes one after another over time. The prototype combines COBRA's secret-sharing scheme with HotStuff consensus on Intel SGX, TDX and Hygon CSV, and reports up to 1.8× higher key-value throughput than state-of-the-art systems in a 61-node cluster.[^teedao] This is the closest published design to Freysa's cross-vendor recovery sketch: a quorum whose members can be replaced, across vendors, without a human holding the key.
+
+**Keeping the signing key out of the mind.** KITA (2026) separates judgement from signing. The user's key and every threshold share sit outside all LLM processes; a proposer fixes a canonical action, reviewer domains assess it, and only approvals from t distinct domains combine into a signature. Changing an amount or another field of the action invalidates it. Under threshold unforgeability, an adversary controlling the proposer and fewer than t reviewer domains cannot get a valid authorisation for a new action.[^kita] For an organism that can be talked into things, as Freysa was, this puts the decision to sign in a place that persuasion of the model cannot reach alone.
+
+**Using a key without holding it.** DelegaTEE (2018) lets one party use another's credentials inside an SGX enclave without ever seeing them, under policies the owner sets.[^delegatee] Liquefaction (2024) uses TEEs to attach multi-user policies to private keys, so that control of one address can be rented, shared or pooled with no direct on-chain trace.[^liquefaction] Both show that "who holds the key" and "who can use the key" can be separated by policy enforced in hardware.
+
+**Keys that can be used only once.** A one-time program can be evaluated on a single input and nothing else, which would let an organism hand out a program that acts once, for example to release a secret or sign one message, without trusting the recipient not to rerun it. Eldridge, Green and colleagues (2022) build one-time programs from counter lockboxes, password-protected key stores that allow only a limited number of wrong guesses, as found in phone secure co-processors such as Apple's Secure Enclave and Google's Titan M2 and in cloud backup key vaults.[^otp] It remains a narrow path, because it leans on a stateful hardware counter held by someone.
+
+**Releasing a secret to a solution, with a committee.** Where Praxis aims at witness encryption without a committee, Cassiopeia (2023) gets a practical version by asking a fixed committee to hold the secret and release it when a solution is presented, on the assumption that a majority is honest, with committee members held accountable for releasing correct decryptions, and benchmarked by gas cost on Ethereum.[^cassiopeia] The tradeoff is the familiar one: a committee is cheaper and deployable, and it is a set of parties that can collude or disappear.
+
+[^canetti]: Canetti et al., "UC Non-Interactive, Proactive, Threshold ECDSA", IACR ePrint 2020/492. <https://eprint.iacr.org/2020/492>
+[^rss]: Rezabek et al., "RSS: Robust Signing Service using Threshold Signatures and TEEs", IACR ePrint 2026/1670. <https://eprint.iacr.org/2026/1670>
+[^teedao]: Xu et al., "TeeDAO: A Decentralized Autonomous Organization for Heterogeneous TEEs", arXiv:2606.04912, 3 Jun 2026. <https://arxiv.org/abs/2606.04912>
+[^kita]: "From Review to Authorization: Key-Isolated Threshold Signing for LLM Agents" (KITA), arXiv:2609.05901, 2026. <https://arxiv.org/abs/2609.05901>
+[^otp]: Eldridge, Goel, Green, Jain and Zinkus, "One-Time Programs from Commodity Hardware", IACR ePrint 2022/1257. <https://eprint.iacr.org/2022/1257>
+[^liquefaction]: "Liquefaction: Privately Liquefying Blockchain Assets", arXiv:2412.02634, 2024. <https://arxiv.org/abs/2412.02634>
+[^delegatee]: "DelegaTEE: Brokered Delegation Using Trusted Execution Environments", IACR ePrint 2018/160. <https://eprint.iacr.org/2018/160>
+[^cassiopeia]: "Cassiopeia: Practical On-Chain Witness Encryption", IACR ePrint 2023/635. <https://eprint.iacr.org/2023/635>
 
 [^frost]: IETF RFC 9591. <https://www.rfc-editor.org/rfc/rfc9591>
 [^near]: NEAR, "Shade Agents". <https://www.near.org/blog/shade-agents-the-first-truly-autonomous-ai-agents>
