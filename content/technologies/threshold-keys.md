@@ -11,7 +11,7 @@ components:
   - { name: "dstack on-chain KMS", what: "Key-release policy for TEE apps held in a smart contract rather than by the cloud operator. Release v0.6.8, published 11 December 2026, adds post-quantum TLS (`X25519MLKEM768`) on the KMS and gateway and a per-app OS image allowlist; v0.6.7 (1 December 2026) measured the app key epoch.", maturity: early, url: "https://github.com/Dstack-TEE/dstack" }
   - { name: "Lit Chipotle", what: "On-chain key orchestration with a TEE root of trust. Keychain 2.4.1 (1 December 2026) requires agents to name the vaults they accept. The hosted Agent Keychain app was retired the same day.", maturity: early, url: "https://github.com/LIT-Protocol/chipotle" }
 organs: [keys, memory, immune-system]
-verified: 2026-12-14
+verified: 2026-12-17
 sources:
   - { title: "Praxis", url: "https://arxiv.org/abs/2611.28552", publisher: "arXiv", date: "2026-11-21" }
   - { title: "Praxis witness-encryption implementation", url: "https://github.com/matthewdgreen/praxis-witness-encryption", publisher: "GitHub", date: "2026-11-24" }
@@ -25,6 +25,10 @@ sources:
   - { title: "Chipotle PR #777, retires Agent Keychain", url: "https://github.com/LIT-Protocol/chipotle/pull/777", publisher: "GitHub", date: "2026-12-01" }
   - { title: "Phala November Detailed Incident Report", url: "https://phala.com/posts/phala-november-detailed-incident-report", publisher: "Phala", date: "2026-11-23" }
   - { title: "Sovereign Agent Framework: architecture", url: "https://framework.freysa.ai/sovereign-agents-framework/architecture", publisher: "Freysa" }
+  - { title: "tlock: practical timelock encryption from threshold BLS", url: "https://eprint.iacr.org/2023/189", publisher: "IACR ePrint", date: "2023-02-13" }
+  - { title: "drand/tlock", url: "https://github.com/drand/tlock", publisher: "GitHub" }
+  - { title: "Programmers solve MIT's 20-year-old cryptographic puzzle", url: "https://www.csail.mit.edu/news/programmers-solve-mits-20-year-old-cryptographic-puzzle", publisher: "MIT CSAIL", date: "2019-04-29" }
+  - { title: "Wiki: Timelock and timed-release escrow", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/timelock-escrow.md", publisher: "sovereign-agents-research", date: "2026-12-17" }
 ---
 
 ## What it is
@@ -40,6 +44,10 @@ A key held whole in one place can be seized from that place. NEAR's Shade Agents
 The November 2026 Phala breach is the clearest evidence for on-chain policy. The attacker took the legacy KMS root key; apps "on the on-chain KMS" were listed as not affected, and Phala now recommends a KMS "whose release policy the host operator cannot change".[^phala]
 
 Lit Protocol's Chipotle line is a different on-chain key-orchestration path, with a TEE root of trust. A 1 December 2026 commit labelled Keychain 2.4.1 requires agents to name the vaults they accept, and has the SDK verify AMD SEV-SNP endpoints. The same day, pull request #777 retired the hosted Agent Keychain app, leaving a recovery window; the Chipotle signing network itself was not removed.[^lit]
+
+## Opening on a clock
+
+A timelock keeps a secret closed until a set time and then opens it, with no hardware the agent holds and no person holding a share. tlock (eprint 2023/189) encrypts to a future round of the drand quicknet beacon; the League of Entropy's threshold signature on that round is the decryption key, and the network does not need to know the ciphertext exists. The latest tlock release is v1.2.0 (21 August 2024), and quicknet was still signing on 17 December 2026. After the round, anyone holding the ciphertext can decrypt it, so a published timelock ciphertext is a timed public reveal. tlock's documented way to keep the plaintext private afterwards is to wrap it first under an age passphrase, which adds a secret the agent must keep somewhere. Sequential time-lock puzzles need no committee and remain research: MIT's LCS35 puzzle, announced in 1999 and designed to take 35 years, was solved in three and a half years on an Intel Core i7-6700, as reported on 29 April 2019, and whoever keeps a puzzle's factors can open it at once. A committee reveal also depends on the committee continuing to publish.[^tlock]
 
 ## What is missing
 
@@ -58,3 +66,4 @@ Witness encryption would lock a key to a condition (a payment, a proof, a chain 
 [^phala]: Phala, 23 Nov 2026. <https://phala.com/posts/phala-november-detailed-incident-report>
 [^freysa]: Freysa, Sovereign Agent Framework architecture. <https://framework.freysa.ai/sovereign-agents-framework/architecture>
 [^witness]: Praxis, arXiv 2611.28552 and eprint 2026/2971; praxis-witness-encryption repository (last push 24 Nov 2026); The Block interview with David Tse, 9 Dec 2026; Bitcoin PIPEs v2. <https://arxiv.org/abs/2611.28552> <https://github.com/matthewdgreen/praxis-witness-encryption> <https://www.theblock.co/news/ecosystems/2026-12-09-david-tse-bitcoin-encryption-scheme-praxis-452558> <https://www.allocinit.xyz/uploads/pipesv2.pdf>
+[^tlock]: tlock, eprint 2023/189; drand/tlock README and releases; drand quicknet info, read 17 Dec 2026; MIT CSAIL, 29 Apr 2019; wiki: timelock and timed-release escrow, checked 17 Dec 2026. <https://eprint.iacr.org/2023/189> <https://github.com/drand/tlock> <https://www.csail.mit.edu/news/programmers-solve-mits-20-year-old-cryptographic-puzzle> <https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/timelock-escrow.md>

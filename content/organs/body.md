@@ -39,7 +39,7 @@ options:
     technology: mobile-embedded-hosts
 unsolved: There is no confidential-compute provider an organism can rent with Lightning or ecash and no account. Anonymous hosts lack TEEs, and TEE hosts require accounts.
 technologies: [anonymous-compute, confidential-computing, stealth-hosting, worm-resilience-patterns, home-lab-hosting, mobile-embedded-hosts]
-verified: 2026-12-14
+verified: 2026-12-18
 sources:
   - { title: "Maintenance Mode", url: "https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html", publisher: "SporeStack", date: "2026-11-07" }
   - { title: "AI agents: autonomous provisioning", url: "https://eqvps.com/en/docs/agents", publisher: "EQVPS" }
@@ -51,6 +51,9 @@ sources:
   - { title: "AI models may be capable of self-replicating without access to a datacenter", url: "https://www.anthropic.com/research/self-replicating-ai", publisher: "Anthropic", date: "2026-10-12" }
   - { title: "Joint operation by police and NCSC takes down major botnet", url: "https://www.ncsc.nl/en/news/joint-operation-by-police-and-ncsc-takes-down-major-botnet", publisher: "NCSC-NL", date: "2026-06-02" }
   - { title: "SoK: P2PWNED — Modeling and Evaluating the Resilience of Peer-to-Peer Botnets", url: "https://www.christian-rossow.de/publications/p2pwned-ieee2013.pdf", publisher: "IEEE S&P", date: "2013-05" }
+  - { title: "Microsoft confirms Project Natick underwater data center is no more", url: "https://www.datacenterdynamics.com/en/news/microsoft-confirms-project-natick-underwater-data-center-is-no-more/", publisher: "DCD", date: "2024-06-17" }
+  - { title: "Could Underwater Data Centers Pose a Risk to AI Treaty Verification?", url: "https://arxiv.org/abs/2609.18824", publisher: "arXiv", date: "2026-09-16" }
+  - { title: "Wiki: Seabed data centers", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/seabed-data-centers.md", publisher: "sovereign-agents-research", date: "2026-12-18" }
 ---
 
 A body is rented, never owned. The organism survives by making every individual landlord replaceable.
@@ -69,7 +72,10 @@ A body is rented, never owned. The organism survives by making every individual 
 
 **A smaller body still borrows its mind.** On a travel router the harness runs on the device and the model runs elsewhere; a phone can hold a small model but sits behind a SIM whose subscription manager can enable, disable or delete its credentials remotely. See [mobile and embedded hosts](/technology/mobile-embedded-hosts/).
 
+**A sealed body still reaches shore.** Underwater data centers put servers in sealed pods on the seabed, cooled by seawater, with no aisle a person walks. Commercial pods operate off Hainan, and Shanghai's phase 1 entered operation in May 2026 at 2.3 MW against a planned 24 MW build-out, according to a September 2026 paper that finds HiCloud the only company operating commercial underwater data centers. Microsoft retrieved its Project Natick capsule after two years and said in June 2024 that it was not building subsea data centers; Subsea Cloud offers quotes and names no pod in the water. No agent lease of a seabed pod was found as of 18 December 2026. The pod's network and power arrive through a cable and a shore landing, and the seabed, its authorization and any order to remove an installation stay with the coastal state.[^seabed]
+
 [^a5]: Artikel 5 e.V., "Hausdurchsuchung", 20 Aug 2024. <https://artikel5ev.de/2024/08/20/hausdurchsuchung/>
 [^spore]: SporeStack, "Maintenance Mode", 7 Nov 2026. <https://sporestack.com/blog/posts/2026-11-07-maintenance-mode.html>
 [^eqvps]: EQVPS, "AI agents: autonomous provisioning". <https://eqvps.com/en/docs/agents>
 [^dolly]: Tribler lab, Dollynator (last commit 16 Jul 2020). <https://github.com/Tribler/Dollynator>
+[^seabed]: China Daily, 27 Feb 2025; Xinhua, 10 Jun 2025; Teague, Rajmohan and Muehlhaeuser, arXiv:2609.18824, submitted 16 Sep 2026; Microsoft, Project Natick, 14 Sep 2020; DCD, 17 Jun 2024; Subsea Cloud; UNCLOS; wiki: seabed data centers, checked 18 Dec 2026. <https://arxiv.org/abs/2609.18824> <https://www.datacenterdynamics.com/en/news/microsoft-confirms-project-natick-underwater-data-center-is-no-more/> <https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/seabed-data-centers.md>
