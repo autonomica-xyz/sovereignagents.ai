@@ -2,7 +2,8 @@
 //   /          organism mode
 //   /nerd/     nerd mode
 //   /a/ /c/ /d/  redirect pages for the old v3 preview paths (/c/ → /nerd/, the others → /)
-//   robots.txt  production allows crawling; DEPLOY_ENV=preview (exe.dev) disallows everything
+//   robots.txt  production allows crawling and names the sitemap; DEPLOY_ENV=preview (exe.dev) disallows everything
+//   sitemap.xml  the canonical organism routes on https://sovereignagents.ai
 // The output needs no server-side rewrites or redirects, so it runs on GitHub Pages as is.
 // Usage: OUT_DIR=dist [DEPLOY_ENV=preview] node scripts/build-all.mjs
 import { execFileSync } from 'node:child_process';
@@ -57,6 +58,17 @@ for (const [old, prefix] of [['a', ''], ['d', ''], ['c', '/nerd']]) {
   }
 }
 
-writeFileSync(join(out, 'robots.txt'), preview ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
+// sitemap.xml: every canonical organism route on the production origin. /nerd/ pages declare the
+// organism page as canonical, and the /a/ /c/ /d/ redirects and 404.html are noindex, so none of them
+// are listed. Always points at SITE (production), including on the preview.
+const xmlEsc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+const sitemapRoutes = [...new Set(routes)].filter((r) => !/^\/(nerd|a|c|d)(\/|$)/.test(r) && !/404/.test(r)).sort();
+writeFileSync(join(out, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  sitemapRoutes.map((r) => '  <url><loc>' + xmlEsc(SITE + r) + '</loc></url>\n').join('') +
+  '</urlset>\n');
+rmSync(join(out, 'nerd', 'sitemap.xml'), { force: true });
+
+writeFileSync(join(out, 'robots.txt'), preview ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 if (preview) rmSync(join(out, 'CNAME'), { force: true });
 console.log(`[build-all] ${routes.length} routes in each mode, ${n} redirect pages, ${preview ? 'preview (noindex)' : 'production'}; output in ${out}`);
