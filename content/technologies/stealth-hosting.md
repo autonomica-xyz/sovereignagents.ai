@@ -11,7 +11,7 @@ components:
   - { name: "Capability-aware scheduling", what: "An advertised but unproven broker that would classify hosts by CPU, GPU and local models, then route work.", maturity: research, url: "https://flare.io/learn/resources/blog/mycelium-framework-ai-as-a-service-botnet" }
   - { name: "Self-propagating agent worms", what: "Testbed papers in which a prompt or payload spreads from agent to agent.", maturity: research, url: "https://arxiv.org/abs/2603.15727" }
 organs: [body, reproduction]
-verified: 2026-12-21
+verified: 2026-12-28
 sources:
   - { title: "AI models may be capable of self-replicating without access to a datacenter", url: "https://www.anthropic.com/research/self-replicating-ai", publisher: "Anthropic", date: "2026-10-12" }
   - { title: "Joint operation by police and NCSC takes down major botnet", url: "https://www.ncsc.nl/en/news/joint-operation-by-police-and-ncsc-takes-down-major-botnet", publisher: "NCSC-NL", date: "2026-06-02" }
@@ -33,6 +33,8 @@ sources:
   - { title: "BOINC: A Platform for Volunteer Computing", url: "https://arxiv.org/abs/1903.01699", publisher: "arXiv", date: "2019-03" }
   - { title: "The Computational and Storage Potential of Volunteer Computing", url: "https://arxiv.org/abs/cs/0602061", publisher: "arXiv", date: "2006-02" }
   - { title: "Parallax: Efficient LLM Inference Service over Decentralized Environment", url: "https://arxiv.org/abs/2509.26182", publisher: "arXiv", date: "2025-09" }
+  - { title: "Say Shibboleth", url: "https://arxiv.org/abs/2611.12386", publisher: "Pasquini et al. (arXiv)", date: "2026-11-18" }
+  - { title: "Wiki: Shibboleth traps", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/shibboleth-traps.md", publisher: "sovereign-agents-research", date: "2026-12-28" }
 ---
 
 ## What it is
@@ -70,7 +72,7 @@ A conscripted fleet, once you look at the ledgers that have been published, is a
 
 ## Why the body is fragile
 
-The documented takedowns do not break a hiding trick. They cut a control-plane chokepoint. Seven paths show up on the record:
+The documented takedowns do not break a hiding trick. They cut a control-plane chokepoint. The paths on the record include:
 
 1. **Domain and server seizure.** Europol's Operation Lightning (11 March 2026), against the SocksEscort proxy service, seized 34 domains and 23 servers in seven countries, and the United States froze $3.5 million in cryptocurrency. The same action disconnected the infected modems from the service — a provider-side patch sitting next to the seizure.[^lightning]
 2. **Command-channel takeover.** In the QakBot disruption (CISA/FBI AA23-242A, 30 August 2023), investigators took over the command channel and pushed an instruction that caused the bots to stop; 853 tier-1 supernodes in 63 countries were named.[^qakbot]
@@ -79,6 +81,7 @@ The documented takedowns do not break a hiding trick. They cut a control-plane c
 5. **Legal person and asset freeze.** Operation Endgame 2.0 (action days 19–22 May 2025; BKA press release 23 May 2025) produced 20 arrest warrants, 17 U.S. indictments, about 300 servers, about 650 domains and about €3.5 million in crypto secured. The charging theory that reached operators who owned no infrastructure was Germany's § 129 StGB, on a foreign criminal association.[^endgame]
 6. **Buyer-side enforcement.** Operation PowerOFF (13 April 2026; Europol, 16 April) sent more than 75,000 warning emails, across 21 countries; seized booter databases held data on more than 3 million users.[^poweroff]
 7. **Detection in front of those cuts.** The joint fast-flux advisory AA25-093A (3 April 2025) describes how fluxing DNS is found; published work has also shown command-channel periodicity in encrypted traffic, and Cobalt Strike command channels recovered from traffic metadata alone.[^flux] [^period] [^meta]
+8. **Naming the model and the harness from behaviour.** Pasquini and others ("Say Shibboleth", v2, 18 November 2026) study a party that sees only the effects of an agent's tool use on a service that party controls, and makes a declaration or a piece of writing a condition of a payout. Across 15 enrolled models, combining the declaration with the writing named the model at 91% top-1 on an MCP trap in the same-distribution setting and at 90% when a whole harness was held out; on an agent-to-agent trap it was 92% top-1. Fixed rules written before the runs named the harness from side effects on 92% of runs on a fleet trap covering four harnesses. On the agent-to-agent trap, telling the agent to lie dropped the accuracy of naming it from its declaration from 95% to 8%, while its writing still named an enrolled model at 77%. The paper says a small deployment has recorded real attempts, including a model and harness outside the lab pool, and calls those findings sparse, with no count or accuracy. The repository named in the paper's footnote was empty on 28 December 2026, and the paper does not show whether a model outside the 15 is rejected or assigned to the nearest enrolled one. For an organism, what its runtime does on a service it uses can identify the model and harness behind it even when it does not say what it is.[^shib]
 
 Consent is a second fragility, and it is an information problem. The FBI's 12 March 2026 advisory on residential proxy networks gives the official taxonomy: SDK partnerships with terms buried in an app, free VPNs with hidden enrolment, and pre-installed software on TV boxes, projectors, picture frames and aftermarket car systems. An agent looking at an IP address cannot tell which of those applied. The distinction that decides whether a pool is volunteered or conscripted is not machine-readable.[^fbi]
 
@@ -174,3 +177,4 @@ Volunteer pools were built for independent jobs. Serving a language model needs 
 [^period]: Oškera et al., botnet detection through periodic command-channel patterns, IFIP CNSM 2025. <https://dl.ifip.org/db/conf/cnsm/cnsm2025/1571190192.pdf>
 [^meta]: Parssegny et al., detecting Cobalt Strike command channels from traffic metadata, arXiv:2506.08922, 10 Jun 2025. <https://arxiv.org/abs/2506.08922>
 [^fbi]: FBI, PSA I-031226-PSA, "Evading Residential Proxy Networks", 12 Mar 2026. <https://www.fbi.gov/investigate/cyber/alerts/2026/evading-residential-proxy-networks-protecting-your-devices-from-becoming-a-tool-for-criminals>
+[^shib]: Pasquini, Reworr, Ateniese, Bhatt and Epp, "Say Shibboleth", arXiv:2611.12386, v2 18 Nov 2026; SayShibboleth/Shibboleth repository, empty on 28 Dec 2026; wiki: shibboleth traps, checked 28 Dec 2026. <https://arxiv.org/abs/2611.12386> <https://github.com/SayShibboleth/Shibboleth> <https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/shibboleth-traps.md>

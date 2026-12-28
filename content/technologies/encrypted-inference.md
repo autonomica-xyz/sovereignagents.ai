@@ -13,7 +13,7 @@ components:
   - { name: "ATLAS", what: "Training-free search for per-layer polynomial approximations in FHE transformers.", maturity: research }
   - { name: "CrypTen", what: "Secure multi-party computation exposed through machine-learning abstractions.", maturity: research }
 organs: [membrane, brain]
-verified: 2026-12-21
+verified: 2026-12-28
 sources:
   - { title: "Cerium: A Multi-GPU Framework for Terabyte-Scale Encrypted Inference", url: "https://arxiv.org/abs/2512.11269", publisher: "arXiv", date: "2025-12" }
   - { title: "Scaling up FHE-based Privacy-Preserving ML: Higher Throughput, Longer Inputs for Llama-3-8B", url: "https://arxiv.org/abs/2601.18511", publisher: "arXiv", date: "2026-01" }
@@ -23,6 +23,9 @@ sources:
   - { title: "ATLAS: Automated Approximation of Transformers for Efficient Homomorphic Inference in One Hour", url: "https://arxiv.org/abs/2607.23478", publisher: "arXiv", date: "2026-07" }
   - { title: "Encryption-Friendly LLM Architecture", url: "https://arxiv.org/abs/2410.02486", publisher: "arXiv", date: "2024-10" }
   - { title: "CrypTen: Secure Multi-Party Computation Meets Machine Learning", url: "https://arxiv.org/abs/2109.00984", publisher: "arXiv", date: "2021-09" }
+  - { title: "Indistinguishability obfuscation from well-founded assumptions", url: "https://eprint.iacr.org/2020/1003", publisher: "Jain, Lin and Sahai (IACR ePrint)", date: "2020-11-12" }
+  - { title: "Hello, world", url: "https://machina-io.com/posts/hello_world_first.html", publisher: "Machina iO", date: "2025-04-28" }
+  - { title: "Wiki: Indistinguishability obfuscation", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/indistinguishability-obfuscation.md", publisher: "sovereign-agents-research", date: "2026-12-23" }
 ---
 
 ## What it is
@@ -66,6 +69,8 @@ Perseus, an open-source library covering the cryptographic backend, packing, enc
 
 **Multi-party computation.** CrypTen exposes secure MPC primitives through abstractions familiar from machine-learning frameworks, such as tensor computation and automatic differentiation. Two parties using it securely predicted phonemes in speech with Wav2Letter faster than real time, under a semi-honest threat model.[^crypten] MPC splits trust across parties instead of relying on one server's cryptography, at the price of communication between them.
 
+**Hiding the program, not only the input.** In the FHE systems above, the server holds the model in the clear. Indistinguishability obfuscation is the cryptographic construction aimed at the program itself: it compiles a circuit so that any two circuits of the same size with the same behaviour become indistinguishable, which would let a host run a policy and learn only its outputs, with no attestation and no hardware vendor after setup. Jain, Lin and Sahai (eprint 2020/1003) prove that it exists for every polynomial-size circuit under four assumptions, and the paper prints no circuit size, runtime or implementation. The only measured end-to-end run found, by Machina iO on 28 April 2025, differs from the definition: the post says the circuit stays public and only a hardcoded key inside it is hidden. The largest input that post reports running is four bits, at parameters of at least 80-bit rather than the paper's 100-bit target, which took 372.8 minutes to obfuscate and 85.19 minutes to evaluate, with a peak of 270.5 GB and an artifact of 88.05 GB, on a machine with 64 vCPUs and 512 GB. For a hidden circuit, Suegami and Ngo (1 July 2026) estimate end-to-end evaluation at least 10^36 hours on one GPU. HardCODE (eprint 2025/1989, October 2025) stores a fixed-size key in a tamper-proof hardware module, which brings back the hardware that software obfuscation was meant to remove. Whoever obfuscated a program and kept the key can open it, and the April 2025 post says obfuscation is virtually worthless in that case and that running it inside multi-party computation is extremely impractical. As of 23 December 2026, no agent instance was found using an obfuscated policy.[^io]
+
 ## Tradeoffs for an organism
 
 - **Vendor versus cryptography.** A TEE depends on the chip vendor and on attestation; FHE depends on the hardness of its underlying problem and costs far more compute.
@@ -86,3 +91,4 @@ Perseus, an open-source library covering the cryptographic backend, packing, enc
 [^perseus]: Zirilli et al., "Perseus: A Full-Stack System for Homomorphic Model Inference", arXiv:2611.04488, 3 Nov 2026. <https://arxiv.org/abs/2611.04488>
 [^bifrost]: "Bifrost: Hybrid TEE-FHE Inference for Privacy-Preserving Transformer and LLM Serving", arXiv:2606.17421, 2026. <https://arxiv.org/abs/2606.17421>
 [^friendly]: Rho et al., "Encryption-Friendly LLM Architecture", arXiv:2410.02486, 2024. <https://arxiv.org/abs/2410.02486>
+[^io]: Jain, Lin and Sahai, eprint 2020/1003; Suegami, Bottazzi and Park, "Hello, world", 28 Apr 2025; Diamond iO, eprint 2025/236; Suegami and Ngo, "iO is not magic", 1 Jul 2026; HardCODE, eprint 2025/1989; wiki: indistinguishability obfuscation, checked 23 Dec 2026. <https://eprint.iacr.org/2020/1003> <https://machina-io.com/posts/hello_world_first.html> <https://eprint.iacr.org/2025/236> <https://machina-io.com/posts/io-is-not-magic-starting-points.html> <https://eprint.iacr.org/2025/1989> <https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/indistinguishability-obfuscation.md>
