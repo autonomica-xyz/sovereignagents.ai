@@ -8,10 +8,10 @@ components:
   - { name: "Intel TDX", what: "Confidential VMs on Xeon; memory encrypted against the hypervisor, with remote attestation.", maturity: production, url: "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/overview.html" }
   - { name: "AMD SEV-SNP", what: "Confidential VMs on EPYC with memory integrity protection and attestation.", maturity: production, url: "https://www.amd.com/en/developer/sev.html" }
   - { name: "NVIDIA GPU confidential computing", what: "Extends the protected boundary to Hopper and Blackwell GPUs for private inference.", maturity: early, url: "https://www.nvidia.com/en-us/data-center/solutions/confidential-computing/" }
-  - { name: "dstack", what: "Open-source SDK that runs Docker apps in TDX confidential VMs with attestation and per-app key derivation. Release v0.6.8, published 11 December 2026, adds post-quantum TLS (`X25519MLKEM768`) on the KMS and gateway and a per-app OS image allowlist; v0.6.7 (1 December 2026) measured the app key epoch.", maturity: production, url: "https://github.com/Dstack-TEE/dstack" }
+  - { name: "dstack", what: "Open-source SDK that runs Docker apps in TDX confidential VMs with attestation and per-app key derivation. Release v0.6.8, published 11 December 2026, adds post-quantum TLS (`X25519MLKEM768`) on the KMS and gateway and a per-app OS image allowlist; v0.6.7 (1 December 2026) measured the app key epoch; v0.6.9 (27 December 2026) boots HGX H200 GPUs in Protected PCIe mode under the default GPU policy and makes the SEV-SNP and TDX sealing providers always seal to the current TCB.", maturity: production, url: "https://github.com/Dstack-TEE/dstack" }
   - { name: "Solana Confidential Compute", what: "On-chain verification of TDX and SEV-SNP attestations, in beta on Solana devnet and unaudited.", maturity: experimental, url: "https://solana.ai/blog/nito-solana-confidential-compute" }
 organs: [membrane, body, brain, keys, immune-system]
-verified: 2026-12-21
+verified: 2026-12-28
 sources:
   - { title: "Battering RAM", url: "https://batteringram.eu/", publisher: "KU Leuven / University of Birmingham", date: "2025-09-30" }
   - { title: "TEE.fail", url: "https://tee.fail/", publisher: "TEE.fail authors", date: "2025-10" }
@@ -49,6 +49,7 @@ sources:
   - { title: "The Forking Way: When TEEs Meet Consensus", url: "https://arxiv.org/abs/2412.00706", publisher: "arXiv", date: "2024-12" }
   - { title: "Securing Filesystems for Confidential Computing", url: "https://arxiv.org/abs/2608.19924", publisher: "arXiv", date: "2026-08" }
   - { title: "Machine Learning with Confidential Computing: A Systematization of Knowledge", url: "https://arxiv.org/abs/2208.10134", publisher: "arXiv", date: "2022-08" }
+  - { title: "dstack v0.6.9", url: "https://github.com/Dstack-TEE/dstack/releases/tag/v0.6.9", publisher: "GitHub", date: "2026-12-27" }
 ---
 
 ## What it is
@@ -59,7 +60,7 @@ For an organism this does two things. It stops the landlord from reading its min
 
 ## What it has done
 
-The first sovereign-agent experiments relied on it. TEE_HEE_HE generated an Ethereum key and took exclusive control of its X account inside Intel TDX in October 2024.[^pet] dstack, the open-source framework underneath Phala Cloud and several other providers, runs Docker workloads in TDX and derives keys per application. Release v0.6.8, published 11 December 2026, adds post-quantum TLS (`X25519MLKEM768`) on the KMS and gateway and a per-app OS image allowlist; v0.6.7 (1 December 2026) measured the app key epoch.[^dstack]
+The first sovereign-agent experiments relied on it. TEE_HEE_HE generated an Ethereum key and took exclusive control of its X account inside Intel TDX in October 2024.[^pet] dstack, the open-source framework underneath Phala Cloud and several other providers, runs Docker workloads in TDX and derives keys per application. Release v0.6.8, published 11 December 2026, adds post-quantum TLS (`X25519MLKEM768`) on the KMS and gateway and a per-app OS image allowlist; v0.6.7 (1 December 2026) measured the app key epoch. Release v0.6.9, published 27 December 2026, boots HGX H200 GPUs in Protected PCIe mode under the default GPU policy, and makes the SEV-SNP and TDX sealing providers always seal to the current TCB; existing confidential VMs on those providers must be migrated before the VMM is upgraded, and rolling the VMM back does not restore the old sealing parameters.[^dstack69]
 
 ## How it breaks
 
@@ -142,3 +143,4 @@ A 2022 systematisation of machine learning with confidential computing points ou
 [^dstack]: dstack v0.6.8, 11 Dec 2026 (v0.6.7, 1 Dec 2026). <https://github.com/Dstack-TEE/dstack/releases/tag/v0.6.8>
 [^fe]: CiFEr and GoFE, FENTEC project; last commits 19 Feb 2021 and 29 Aug 2022. <https://github.com/fentec-project/CiFEr> <https://github.com/fentec-project/gofe>
 [^phala]: Phala, 23 Nov 2026. <https://phala.com/posts/phala-november-detailed-incident-report>
+[^dstack69]: dstack v0.6.9, 27 Dec 2026. <https://github.com/Dstack-TEE/dstack/releases/tag/v0.6.9>

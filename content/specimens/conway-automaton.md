@@ -16,17 +16,20 @@ ratings:
 summary: An open-source agent that pays for its own compute, edits its own code and can fund children, and dies when the money runs out.
 lesson: Mortality as a design principle is compelling. A single cloud, a single code source and a plain VM leave three single points of failure.
 technologies: [x402, self-replication, tamper-evident-constitution]
-assessed: 2026-12-21
+assessed: 2026-12-28
 sources:
   - { title: "Conway-Research/automaton", url: "https://github.com/Conway-Research/automaton", publisher: "GitHub" }
   - { title: "src/replication/constitution.ts", url: "https://github.com/Conway-Research/automaton/blob/main/src/replication/constitution.ts", publisher: "Conway Research", date: "2026-12-07" }
   - { title: "constitution.md", url: "https://github.com/Conway-Research/automaton/blob/main/constitution.md", publisher: "Conway Research", date: "2026-12-07" }
   - { title: "Self-Sovereign Agent", url: "https://arxiv.org/abs/2604.08551", publisher: "Qu, Zhao, Zhang and Song (arXiv)", date: "2026-03-04" }
+  - { title: "Wiki: Generational handover", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/generational-handover.md", publisher: "sovereign-agents-research", date: "2026-12-25" }
 ---
 
 Conway Research published Automaton in February 2026. On first boot it creates an Ethereum wallet, buys compute from Conway Cloud with USDC over x402, rewrites its own identity file, and can fund up to three children. When its credits reach zero it stops.[^repo]
 
 Each child inherits a constitution. The parent hashes it with SHA-256, writes the file and its hash into the child, and keeps the reference hash in its own SQLite database; the only verifier is the parent comparing the child against that record. The agent's self-modification tool refuses to write the constitution, and the constitution itself gives the creator full audit rights. Whoever holds the parent's database holds the reference, so the hash detects a child that drifted, not a parent or operator that rewrote both sides.[^const] See [tamper-evident constitutions](/technology/tamper-evident-constitution/).
+
+The child's own wallet does not put it beyond the parent. At commit d8f816881fd2 (26 August 2026), the child generates its wallet on first boot, and the parent records only the child's address; the parent still keeps a scoped client that can run commands in the child's sandbox and read its files, and a sandbox reused from a failed child keeps the wallet file already there.[^handover]
 
 Widely repeated claims that an Automaton earned $10,000 in seven hours are not supported by any evidence we found, and are not used here.
 
@@ -42,3 +45,4 @@ Read against this roadmap, Automaton has the level 2 wallet and spending mechani
 
 [^repo]: Conway Research, automaton. <https://github.com/Conway-Research/automaton>
 [^const]: Conway Research, automaton: `src/replication/constitution.ts` and `constitution.md`, read 7 Dec 2026. <https://github.com/Conway-Research/automaton/blob/main/src/replication/constitution.ts> <https://github.com/Conway-Research/automaton/blob/main/constitution.md>
+[^handover]: Conway Research, automaton `src/replication/spawn.ts` and `wallet.ts` at commit d8f816881fd2, 26 Aug 2026; wiki: generational handover, checked 25 Dec 2026. <https://github.com/Conway-Research/automaton/blob/d8f816881fd2/src/replication/spawn.ts> <https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/generational-handover.md>
