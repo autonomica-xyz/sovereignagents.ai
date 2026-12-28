@@ -13,7 +13,59 @@ const full = title === 'Sovereign Agents' ? title : `${title} · Sovereign Agent
 // Both modes render the same content; the organism page is canonical.
 // exe.dev builds set DEPLOY_ENV=preview: they are marked as a preview and kept out of search engines.
 const preview = process.env.DEPLOY_ENV === 'preview';
+const siteOrigin = (Astro.site?.toString() || 'https://sovereignagents.ai').replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname.replace(/^\/nerd(?=\/|$)/, '') || '/', Astro.site);
+const ogImage = `${siteOrigin}/og-image.png`;
+
+const jsonLdGraph: Record<string, unknown>[] = [];
+if (section === 'home') {
+  jsonLdGraph.push(
+    {
+      '@type': 'Organization',
+      '@id': `${siteOrigin}/#organization`,
+      name: 'Autonomica',
+      url: 'https://autonomica.xyz/',
+      sameAs: ['https://github.com/autonomica-xyz'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteOrigin}/#website`,
+      url: `${siteOrigin}/`,
+      name: 'Sovereign Agents',
+      description,
+      publisher: { '@id': `${siteOrigin}/#organization` },
+    },
+  );
+} else {
+  jsonLdGraph.push({
+    '@type': 'Article',
+    headline: title,
+    description,
+    url: canonical.toString(),
+    image: ogImage,
+    publisher: {
+      '@type': 'Organization',
+      name: 'Autonomica',
+      url: 'https://autonomica.xyz/',
+    },
+  });
+  if (crumbs.length > 0) {
+    const items = [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+      ...crumbs.map((c, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 2,
+        name: c.label,
+        item: c.href ? new URL(c.href, Astro.site).toString() : canonical.toString(),
+      })),
+    ];
+    jsonLdGraph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: items,
+    });
+  }
+}
+const jsonLd = { '@context': 'https://schema.org', '@graph': jsonLdGraph };
 ---
 <!doctype html>
 <html lang="en" data-theme={theme.id}>
@@ -38,10 +90,18 @@ const canonical = new URL(Astro.url.pathname.replace(/^\/nerd(?=\/|$)/, '') || '
   <link rel="canonical" href={canonical} />
   <meta property="og:title" content={full} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Sovereign Agents" />
+  <meta property="og:type" content={section === 'home' ? 'website' : 'article'} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={full} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
   <meta name="theme-color" content={theme.color} />
   <meta name="color-scheme" content="dark" />
   <link rel="icon" href={theme.favicon} />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
