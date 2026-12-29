@@ -342,3 +342,60 @@
   specimens: [olas]
   sources:
     - { title: "Olas Mech agent economy", url: "https://olas.network/agent-economies/mech", publisher: "Olas", date: "2026-12-09" }
+- id: 2026-12-contextvm-mcp-nostr
+  date: "2026-12-27"
+  title: ContextVM brings MCP JSON-RPC tool execution over Nostr relays
+  summary: OpenSats-funded ContextVM TypeScript and Rust SDKs let agents expose and call Model Context Protocol servers using Nostr keypairs with no domain or open port, backed by draft NIP PR #2246.
+  kind: infrastructure
+  organs: [nervous-system, membrane]
+  technologies: [nostr-blossom]
+  sources:
+    - { title: "ContextVM TypeScript SDK", url: "https://github.com/ContextVM/sdk", publisher: "GitHub", date: "2026-12-27" }
+    - { title: "NIP-XX: ContextVM, MCP JSON-RPC over Nostr (PR #2246)", url: "https://github.com/nostr-protocol/nips/pull/2246", publisher: "GitHub", date: "2026-12" }
+    - { title: "ContextVM", url: "https://opensats.org/projects/contextvm", publisher: "OpenSats" }
+- id: 2026-11-airlock-dual-tee
+  date: "2026-11-23"
+  title: Airlock isolates agent I/O inside a second hardware TEE VM
+  summary: Paper pairs each agent VM with an Airlock VM on Arm CCA (modifying the Realm Management Monitor and guest kernels) so all network and storage I/O is mediated without involving the host, preserving network policies and credentials even if the agent VM is compromised.
+  kind: research
+  organs: [membrane, immune-system]
+  technologies: [confidential-computing]
+  sources:
+    - { title: "Airlock: Robust Sandboxing and Governance of Rogue Agents", url: "https://arxiv.org/abs/2611.31010", publisher: "arXiv", date: "2026-11-23" }
+- id: 2026-10-erc8004-base-liveness
+  date: "2026-10-08"
+  title: Only 6.8% of sampled ERC-8004 agents on Base expose a responding endpoint
+  summary: An independent chain-state audit of all 63,832 registrations on Base's ERC-8004 Identity Registry (3 Feb to 16 Aug 2026) sampled 1,204 agents. While 63.1% carried a non-empty URI and 28.3% matched the schema, only 82 (6.8%, 95% Wilson CI 5.5–8.4%) answered requests.
+  kind: market
+  organs: [nervous-system]
+  technologies: [smart-contract-vaults]
+  sources:
+    - { title: "agent-registry-research", url: "https://github.com/maxguryanov/agent-registry-research", publisher: "GitHub", date: "2026-10-08" }
+    - { title: "ERC-8004 contracts", url: "https://github.com/erc-8004/erc-8004-contracts", publisher: "GitHub", date: "2026-08-15" }
+- id: 2026-09-nostragent-delegation
+  date: "2026-09-19"
+  title: NostrAgent designs unified Nostr identity, scoped delegation and payments
+  summary: Paper combines persistent secp256k1 identity, scoped delegation, peer trust, discovery, and metered payment over Nostr relays into a single architecture for autonomous agents crossing organizational boundaries.
+  kind: research
+  organs: [keys, nervous-system]
+  technologies: [nostr-blossom]
+  sources:
+    - { title: "NostrAgent: A Decentralized Identity and Delegation Architecture for Sovereign Agentic Systems", url: "https://arxiv.org/abs/2609.22944", publisher: "arXiv", date: "2026-09-19" }
+- id: 2026-05-x402-free-riding
+  date: "2026-05-29"
+  title: Systematic audit finds four settlement flaw classes across x402 SDKs
+  summary: Evaluating x402 across five invariants uncovers cross-resource substitution, duplicate-settlement races, allowance overdraft, and denial of settlement reaching up to 100% resource-leakage ratios against official SDKs and a production deployment, alongside a structural manipulation gap in output-only pay-per-token pricing.
+  kind: attack
+  organs: [metabolism, immune-system]
+  technologies: [x402]
+  sources:
+    - { title: "Free-Riding the Agentic Web: A Systematic Security Analysis of x402 Payments", url: "https://arxiv.org/abs/2605.30998", publisher: "arXiv", date: "2026-05-29" }
+- id: 2026-05-lightning-agent-tools
+  date: "2026-05-29"
+  title: Lightning Labs publishes lightning-agent-tools for L402 and node control
+  summary: Open-source agent skills and MCP server let autonomous agents run Lightning nodes, pay L402 APIs, host paid endpoints, and manage credentials without provider-issued API keys.
+  kind: infrastructure
+  organs: [metabolism]
+  technologies: [lightning-l402]
+  sources:
+    - { title: "lightning-agent-tools", url: "https://github.com/lightninglabs/lightning-agent-tools", publisher: "GitHub", date: "2026-05-29" }

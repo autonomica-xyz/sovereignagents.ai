@@ -17,7 +17,7 @@ sources:
   - { title: "Mesh LLM", url: "https://github.com/Mesh-LLM/mesh-llm", publisher: "GitHub" }
   - { title: "CommitLLM receipts, commit 144de3d011", url: "https://github.com/Mesh-LLM/mesh-llm/commit/144de3d011", publisher: "GitHub", date: "2026-12-02" }
   - { title: "mesh-llm v0.81.0-rc.2", url: "https://github.com/Mesh-LLM/mesh-llm/releases/tag/v0.81.0-rc.2", publisher: "GitHub", date: "2026-12-05" }
-  - { title: "Mesh LLM public mesh", url: "https://public.meshllm.cloud", publisher: "Mesh LLM", date: "2026-11-27" }
+  - { title: "Mesh LLM repository (public mesh snapshot, 27 Nov 2026)", url: "https://github.com/Mesh-LLM/mesh-llm", publisher: "Mesh LLM", date: "2026-11-27" }
   - { title: "Mesh LLM (wiki watch, 22 and 27 Nov snapshots; later CommitLLM and rc.2 notes)", url: "https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/mesh-llm.md", publisher: "sovereign-agents-research", date: "2026-12-05" }
   - { title: "confidentialinference.net", url: "https://confidentialinference.net", publisher: "confidentialinference.net", date: "2026-12-07" }
   - { title: "Attestation", url: "https://confidentialinference.net/attestation", publisher: "confidentialinference.net", date: "2026-12-07" }
@@ -105,7 +105,7 @@ DeServe notes that personal devices often cannot run large models locally becaus
 
 [^palisade]: Palisade Research, arXiv:2605.06760. <https://arxiv.org/abs/2605.06760>
 [^nv]: NVIDIA, 3 Sep 2026. <https://nvidianews.nvidia.com/news/nvidia-to-acquire-hugging-face>
-[^mesh]: Mesh LLM public mesh, 27 Nov 2026. <https://public.meshllm.cloud>
+[^mesh]: Mesh LLM public mesh snapshot, 27 Nov 2026 (live endpoint later returned 404; project repository). <https://github.com/Mesh-LLM/mesh-llm>
 [^meshwiki]: The 22 November snapshot is recorded in the public research wiki's Mesh LLM page. <https://github.com/autonomica-xyz/sovereign-agents-research/blob/main/wiki/pages/mesh-llm.md>
 [^commitllm]: Mesh-LLM/mesh-llm, commit 144de3d011, 2 Dec 2026, and v0.81.0-rc.2, 5 Dec 2026. <https://github.com/Mesh-LLM/mesh-llm/commit/144de3d011> <https://github.com/Mesh-LLM/mesh-llm/releases/tag/v0.81.0-rc.2>
 [^cidir]: confidentialinference.net, home page, attestation page and Confidential AI provider page, accessed 7 Dec 2026; read again 14 Dec 2026 (page sync 13 Dec); earlier read 27 Nov 2026. <https://confidentialinference.net> <https://confidentialinference.net/attestation> <https://confidentialinference.net/providers/confidentialai>

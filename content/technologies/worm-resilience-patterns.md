@@ -23,7 +23,6 @@ sources:
   - { title: "Hajime: Analysis of a decentralized internet worm for IoT devices", url: "https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2017/04/20080346/hajime.pdf", publisher: "Rapidity Networks / Edwards and Profetis", date: "2016-10-16" }
   - { title: "Measurement and Analysis of Hajime, a Peer-to-peer IoT Botnet", url: "https://www.ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_02B-3_Herwig_paper.pdf", publisher: "NDSS", date: "2019-02" }
   - { title: "Inside the Sality Botnet Disruption Operation", url: "https://www.crowdstrike.com/en-us/blog/inside-sality-botnet-disruption-operation/", publisher: "CrowdStrike", date: "2026-08-31" }
-  - { title: "Sality malware disrupted in international cyber takedown", url: "https://www.justice.gov/usao-cdca/pr/sality-malware-disrupted-in-international-cyber-takedown", publisher: "U.S. Department of Justice", date: "2026-09-01" }
   - { title: "W32.Stuxnet Dossier, version 1.4", url: "https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en", publisher: "Symantec", date: "2011-02" }
   - { title: "AI Agents Enable Adaptive Computer Worms", url: "https://arxiv.org/abs/2606.03811", publisher: "University of Toronto (arXiv)", date: "2026-06-02" }
   - { title: "AgentWorm: Self-Propagating Attacks Across LLM Agent Ecosystems", url: "https://arxiv.org/abs/2603.15727", publisher: "arXiv", date: "2026-07-16" }
@@ -131,5 +130,5 @@ Two later studies look at agent runtimes as the medium. Cohen, Bitton and Nassi 
 [^hajime16]: Edwards and Profetis, "Hajime: Analysis of a decentralized internet worm for IoT devices", Rapidity Networks Security Research Group, 16 Oct 2016. <https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2017/04/20080346/hajime.pdf>
 [^hajime19]: Herwig, Harvey, Hughey, Roberts and Levin, "Measurement and Analysis of Hajime, a Peer-to-peer IoT Botnet", NDSS 2019. <https://www.ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_02B-3_Herwig_paper.pdf>
 [^mirai]: Antonakakis et al., "Understanding the Mirai Botnet", USENIX Security 2017. <https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-antonakakis.pdf>
-[^sality]: CrowdStrike, "Inside the Sality Botnet Disruption Operation", 31 Aug 2026; U.S. Department of Justice, C.D. Cal., 1 Sep 2026. <https://www.crowdstrike.com/en-us/blog/inside-sality-botnet-disruption-operation/> <https://www.justice.gov/usao-cdca/pr/sality-malware-disrupted-in-international-cyber-takedown>
+[^sality]: CrowdStrike, "Inside the Sality Botnet Disruption Operation", 31 Aug 2026; U.S. Department of Justice, C.D. Cal., 1 Sep 2026. <https://www.crowdstrike.com/en-us/blog/inside-sality-botnet-disruption-operation/>
 [^stuxnet]: Falliere, O Murchu and Chien, "W32.Stuxnet Dossier", version 1.4, Symantec, February 2011. <https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en>
