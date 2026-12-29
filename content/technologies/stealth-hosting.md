@@ -6,7 +6,7 @@ maturity: research
 verdict: The substrate is a priced industry with multi-million-device fleets and a long takedown record. As a sovereignty route it is still theory — no published agent has been shown paying for or consuming such a pool with no human in the loop.
 components:
   - { name: "Rented botnet and proxy markets", what: "Priced access to large fleets, with recurring public takedowns since 2007.", maturity: production, url: "https://content.kaspersky-labs.com/cloud/en/enterprise-security/dfi/kaspersky-digital-footprint-intelligence-overddose-the-market-of-flooding-for-profit-report.pdf" }
-  - { name: "Consensual volunteer and GPU pools", what: "Owner-gated networks such as Folding@home, and rented-GPU markets such as Vast and Akash.", maturity: production, url: "https://api.foldingathome.org/os" }
+  - { name: "Consensual volunteer and GPU pools", what: "Owner-gated networks such as Folding@home, and rented-GPU markets such as Vast and Akash.", maturity: production, url: "https://stats.foldingathome.org/os" }
   - { name: "Cheap-device inference", what: "A frontier lab demonstration: a 26B model sharded across off-brand Android TV boxes.", maturity: research, url: "https://www.anthropic.com/research/self-replicating-ai" }
   - { name: "Capability-aware scheduling", what: "An advertised but unproven broker that would classify hosts by CPU, GPU and local models, then route work.", maturity: research, url: "https://flare.io/learn/resources/blog/mycelium-framework-ai-as-a-service-botnet" }
   - { name: "Self-propagating agent worms", what: "Testbed papers in which a prompt or payload spreads from agent to agent.", maturity: research, url: "https://arxiv.org/abs/2603.15727" }
@@ -15,11 +15,10 @@ verified: 2026-12-28
 sources:
   - { title: "AI models may be capable of self-replicating without access to a datacenter", url: "https://www.anthropic.com/research/self-replicating-ai", publisher: "Anthropic", date: "2026-10-12" }
   - { title: "Joint operation by police and NCSC takes down major botnet", url: "https://www.ncsc.nl/en/news/joint-operation-by-police-and-ncsc-takes-down-major-botnet", publisher: "NCSC-NL", date: "2026-06-02" }
-  - { title: "Folding@home OS statistics API", url: "https://api.foldingathome.org/os", publisher: "Folding@home", date: "2026-11-28" }
+  - { title: "Folding@home OS statistics API", url: "https://stats.foldingathome.org/os", publisher: "Folding@home", date: "2026-11-28" }
   - { title: "Folding@home rules and policies", url: "https://foldingathome.org/faq/rules", publisher: "Folding@home", date: "2026-11-28" }
   - { title: "Mycelium Framework: First Ever Witnessed AI-as-a-Service Botnet", url: "https://flare.io/learn/resources/blog/mycelium-framework-ai-as-a-service-botnet", publisher: "Flare", date: "2026-07-07" }
   - { title: "Europol and international partners disrupt SocksEscort proxy service", url: "https://www.europol.europa.eu/media-press/newsroom/news/europol-and-international-partners-disrupt-socksescort-proxy-service", publisher: "Europol", date: "2026-03-12" }
-  - { title: "Sality malware disrupted in international cyber takedown", url: "https://www.justice.gov/usao-cdca/pr/sality-malware-disrupted-in-international-cyber-takedown", publisher: "U.S. Department of Justice", date: "2026-09-01" }
   - { title: "Inside the Sality Botnet Disruption Operation", url: "https://www.crowdstrike.com/en-us/blog/inside-sality-botnet-disruption-operation/", publisher: "CrowdStrike", date: "2026-08-31" }
   - { title: "Evading Residential Proxy Networks", url: "https://www.fbi.gov/investigate/cyber/alerts/2026/evading-residential-proxy-networks-protecting-your-devices-from-becoming-a-tool-for-criminals", publisher: "FBI", date: "2026-03-12" }
   - { title: "AgentWorm: Self-Propagating Attacks Across LLM Agent Ecosystems", url: "https://arxiv.org/abs/2603.15727", publisher: "arXiv", date: "2026-03-16" }
@@ -160,7 +159,7 @@ Volunteer pools were built for independent jobs. Serving a language model needs 
 [^share]: Share-Borne AI Virus, arXiv:2609.35576, 28 Sep 2026. <https://arxiv.org/abs/2609.35576>
 [^meme]: Memetic Trojans, arXiv:2610.00430, 30 Sep 2026. <https://arxiv.org/abs/2610.00430>
 [^ncsc]: NCSC-NL, "Joint operation by police and NCSC takes down major botnet", 2 Jun 2026. <https://www.ncsc.nl/en/news/joint-operation-by-police-and-ncsc-takes-down-major-botnet>
-[^fah]: Folding@home OS statistics API, accessed 28 Nov 2026. <https://api.foldingathome.org/os>
+[^fah]: Folding@home OS statistics API, accessed 28 Nov 2026. <https://stats.foldingathome.org/os>
 [^fahrules]: Folding@home, rules and policies, accessed 28 Nov 2026. <https://foldingathome.org/faq/rules>
 [^kaspersky]: Kaspersky, "OverDDoSe: the market of flooding for profit", 29 Sep 2026. <https://content.kaspersky-labs.com/cloud/en/enterprise-security/dfi/kaspersky-digital-footprint-intelligence-overddose-the-market-of-flooding-for-profit-report.pdf>
 [^sos]: SOS Intelligence, dark-web services price index, 22 Apr 2026. <https://sosintel.co.uk/dark-web-services-current-average-prices-2026-update/>
@@ -169,7 +168,7 @@ Volunteer pools were built for independent jobs. Serving a language model needs 
 [^anyproxy]: U.S. Department of Justice, N.D. Okla., "Botnet dismantled in international operation", 9 May 2025. <https://www.justice.gov/usao-ndok/pr/botnet-dismantled-international-operation-russian-and-kazakhstani-administrators>
 [^lightning]: Europol, "Europol and international partners disrupt SocksEscort proxy service", 12 Mar 2026 (action day 11 Mar). <https://www.europol.europa.eu/media-press/newsroom/news/europol-and-international-partners-disrupt-socksescort-proxy-service>
 [^qakbot]: CISA and FBI, AA23-242A, 30 Aug 2023. <https://www.cisa.gov/sites/default/files/2023-08/aa23-242a-identification-and-disruption-of-qakbot-infrastructure.pdf>
-[^sality]: U.S. Department of Justice, C.D. Cal., "Sality malware disrupted in international cyber takedown", 1 Sep 2026; CrowdStrike, 31 Aug 2026. <https://www.justice.gov/usao-cdca/pr/sality-malware-disrupted-in-international-cyber-takedown>
+[^sality]: CrowdStrike, "Inside the Sality Botnet Disruption Operation", 31 Aug 2026. <https://www.crowdstrike.com/en-us/blog/inside-sality-botnet-disruption-operation/>
 [^bsi]: BSI, BadBox sinkholing, 12 Dec 2024. <https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2024/241212_Badbox_Sinkholing.html>
 [^endgame]: BKA, Operation Endgame 2.0, 23 May 2025. <https://www.bka.de/DE/Presse/Listenseite_Pressemitteilungen/2025/Presse2025/250523_PM_Operation_Endgame.html>
 [^poweroff]: Europol, Operation PowerOFF, 16 Apr 2026. <https://www.europol.europa.eu/media-press/newsroom/news/europol-supported-global-operation-targets-over-75-000-users-engaged-in-ddos-attacks>

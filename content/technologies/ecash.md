@@ -7,6 +7,9 @@ verdict: Good for private day-to-day spending and paying per request; keep only 
 components:
   - { name: "Cashu", what: "Single-mint ecash; tokens are strings an agent can pass in an HTTP header.", maturity: early, url: "https://github.com/cashubtc/nuts" }
   - { name: "Fedimint", what: "Ecash run by a federation of guardians holding deposits in a threshold multisig.", maturity: early, url: "https://fedimint.org" }
+  - { name: "Cashu Development Kit (CDK)", what: "Rust mint and wallet implementation of the Cashu ecash protocol.", maturity: early, url: "https://github.com/cashubtc/cdk" }
+  - { name: "Cashu Coco and cashu-skill", what: "Modular TypeScript wallet toolkit (coco) and SQLite-backed CLI skill (cashu-skill) for agent ecash spending.", maturity: early, url: "https://github.com/cashubtc/coco" }
+  - { name: "cashu-l402", what: "Independent TypeScript bridge for atomic exchange between Cashu ecash proofs (NUT-10/11/14) and L402 macaroons.", maturity: experimental, url: "https://github.com/Traviseric/cashu-l402" }
 organs: [metabolism, membrane]
 verified: 2026-12-21
 sources:

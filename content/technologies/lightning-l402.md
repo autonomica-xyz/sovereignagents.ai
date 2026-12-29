@@ -9,6 +9,10 @@ components:
   - { name: "L402", what: "HTTP 402 with a Lightning invoice and a macaroon; pay the invoice, present the preimage, get access.", maturity: production, url: "https://docs.lightning.engineering/the-lightning-network/l402" }
   - { name: "Nostr Wallet Connect (NIP-47)", what: "Lets an agent ask a separate wallet to pay over encrypted Nostr messages, with spending limits per connection.", maturity: production, url: "https://github.com/nostr-protocol/nips/blob/master/47.md" }
   - { name: "pi402", what: "A Lightning Labs extension that lets a coding agent pay for inference in bitcoin over Lightning, with no account or API key.", maturity: early, url: "https://lightning.engineering/posts/2026-11-12-pi-402/" }
+  - { name: "lightning-agent-tools", what: "Lightning Labs open-source skills and MCP server for running nodes, paying L402 APIs, and hosting paid endpoints.", maturity: early, url: "https://github.com/lightninglabs/lightning-agent-tools" }
+  - { name: "Alby Hub and Alby MCP", what: "Self-hosted Lightning node with NIP-47 NWC spending budgets and an MCP server for agent wallets.", maturity: production, url: "https://github.com/getAlby/hub" }
+  - { name: "phoenixd", what: "Headless self-custodial Lightning daemon with automated channel management over an HTTP API.", maturity: production, url: "https://github.com/ACINQ/phoenixd" }
+  - { name: "402-mcp", what: "Independent MCP client letting agents discover, pay for, and consume both L402 and x402 endpoints.", maturity: early, url: "https://github.com/forgesworn/402-mcp" }
 organs: [metabolism]
 verified: 2026-12-21
 sources:

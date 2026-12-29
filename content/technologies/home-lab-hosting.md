@@ -8,6 +8,7 @@ components:
   - { name: "Self-hosting stack", what: "Hypervisors and Linux distributions run by individuals at home. Proxmox VE led the 2025 Self-Hosted Community Survey as primary host OS at 30.1%.", maturity: production, url: "https://selfhosted-survey-2025.deployn.de/" }
   - { name: "Always-on mini PC", what: "A small desktop left running. A base Mac mini M4 measured 2.6–2.7 W at idle in a November 2024 review.", maturity: production, url: "https://www.notebookcheck.net/Apple-Mac-Mini-M4-review-Smaller-faster-and-louder.918832.0.html" }
   - { name: "exo", what: "Pools devices on one local network into a single inference cluster. Release v1.0.71 (23 April 2026); discovery is LAN-only, and Mac and Linux machines do not join the same cluster.", maturity: early, url: "https://github.com/exo-explore/exo" }
+  - { name: "MicroVM and OS sandboxes", what: "Hardware-isolated and kernel-enforced local agent execution via Firecracker, E2B, microsandbox, BoxLite, Apple container, and procage (Seatbelt/Landlock).", maturity: early, url: "https://github.com/firecracker-microvm/firecracker" }
   - { name: "Agent-held premises", what: "A lease, utility account and ISP account held by the agent rather than a person. No instance found as of 6 December 2026.", maturity: research }
 organs: [body, metabolism]
 verified: 2026-12-21

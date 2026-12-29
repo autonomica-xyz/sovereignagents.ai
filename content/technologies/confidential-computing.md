@@ -10,6 +10,8 @@ components:
   - { name: "NVIDIA GPU confidential computing", what: "Extends the protected boundary to Hopper and Blackwell GPUs for private inference.", maturity: early, url: "https://www.nvidia.com/en-us/data-center/solutions/confidential-computing/" }
   - { name: "dstack", what: "Open-source SDK that runs Docker apps in TDX confidential VMs with attestation and per-app key derivation. Release v0.6.8, published 11 December 2026, adds post-quantum TLS (`X25519MLKEM768`) on the KMS and gateway and a per-app OS image allowlist; v0.6.7 (1 December 2026) measured the app key epoch; v0.6.9 (27 December 2026) boots HGX H200 GPUs in Protected PCIe mode under the default GPU policy and makes the SEV-SNP and TDX sealing providers always seal to the current TCB.", maturity: production, url: "https://github.com/Dstack-TEE/dstack" }
   - { name: "Solana Confidential Compute", what: "On-chain verification of TDX and SEV-SNP attestations, in beta on Solana devnet and unaudited.", maturity: experimental, url: "https://solana.ai/blog/nito-solana-confidential-compute" }
+  - { name: "Confidential Containers (CoCo)", what: "CNCF runtime executing Kubernetes pods inside Intel TDX and AMD SEV-SNP confidential VMs.", maturity: early, url: "https://github.com/confidential-containers/confidential-containers" }
+  - { name: "Flashbots Images", what: "Reproducible hardened Linux image builder for Intel TDX confidential VMs, paired with on-chain flashtestations.", maturity: early, url: "https://github.com/flashbots/flashbots-images" }
 organs: [membrane, body, brain, keys, immune-system]
 verified: 2026-12-28
 sources:
@@ -50,6 +52,7 @@ sources:
   - { title: "Securing Filesystems for Confidential Computing", url: "https://arxiv.org/abs/2608.19924", publisher: "arXiv", date: "2026-08" }
   - { title: "Machine Learning with Confidential Computing: A Systematization of Knowledge", url: "https://arxiv.org/abs/2208.10134", publisher: "arXiv", date: "2022-08" }
   - { title: "dstack v0.6.9", url: "https://github.com/Dstack-TEE/dstack/releases/tag/v0.6.9", publisher: "GitHub", date: "2026-12-27" }
+  - { title: "Airlock: Robust Sandboxing and Governance of Rogue Agents", url: "https://arxiv.org/abs/2611.31010", publisher: "arXiv", date: "2026-11-23" }
 ---
 
 ## What it is

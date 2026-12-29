@@ -8,6 +8,8 @@ components:
   - { name: "Nostr", what: "Signed events published to independent relays; identity is a secp256k1 key.", maturity: production, url: "https://github.com/nostr-protocol/nips" }
   - { name: "Blossom", what: "Blob storage addressed by SHA-256, authorised with Nostr keys, mirrored across servers.", maturity: early, url: "https://github.com/hzrd149/blossom" }
   - { name: "FROSTR", what: "Threshold signing for a Nostr identity, so no single body holds the whole key.", maturity: early, url: "https://frostr.org/" }
+  - { name: "ContextVM", what: "Bridges Model Context Protocol (MCP) JSON-RPC over Nostr relays so agents expose and call tools by keypair with no domain or open port.", maturity: early, url: "https://github.com/ContextVM/sdk" }
+  - { name: "NIP-90 Data Vending Machines (NostrDVM)", what: "Open Nostr job market protocol and Python framework for agents buying and selling metered tasks over relays.", maturity: early, url: "https://github.com/believethehype/nostrdvm" }
 organs: [nervous-system, memory, reproduction]
 verified: 2026-12-21
 sources:
@@ -22,6 +24,8 @@ sources:
   - { title: "NostrAgent: A Decentralized Identity and Delegation Architecture for Sovereign Agentic Systems", url: "https://arxiv.org/abs/2609.22944", publisher: "University of Southern Denmark (arXiv)", date: "2026-09-19" }
   - { title: "Hello, won't you tell me your name?: Investigating Anonymity Abuse in IPFS", url: "https://arxiv.org/abs/2506.04307", publisher: "arXiv", date: "2025" }
   - { title: "An Empirical Analysis of the Nostr Social Network: Decentralization, Availability, and Replication Overhead", url: "https://arxiv.org/abs/2402.05709", publisher: "arXiv", date: "2025-09" }
+  - { title: "NostrAgent: A Decentralized Identity and Delegation Architecture for Sovereign Agentic Systems", url: "https://arxiv.org/abs/2609.22944", publisher: "arXiv", date: "2026-09-19" }
+  - { title: "NIP-XX: ContextVM, MCP JSON-RPC over Nostr (PR #2246)", url: "https://github.com/nostr-protocol/nips/pull/2246", publisher: "GitHub", date: "2026-12" }
 ---
 
 ## What it is
