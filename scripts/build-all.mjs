@@ -68,6 +68,7 @@ writeFileSync(join(out, 'sitemap.xml'),
   sitemapRoutes.map((r) => '  <url><loc>' + xmlEsc(SITE + r) + '</loc></url>\n').join('') +
   '</urlset>\n');
 rmSync(join(out, 'nerd', 'sitemap.xml'), { force: true });
+rmSync(join(out, 'nerd', 'llms.txt'), { force: true });
 
 writeFileSync(join(out, 'robots.txt'), preview ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 if (preview) rmSync(join(out, 'CNAME'), { force: true });
